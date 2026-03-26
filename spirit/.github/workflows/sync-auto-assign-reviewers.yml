@@ -1,0 +1,22 @@
+name: Auto Request Review
+
+on:
+  pull_request:
+    branches:
+      - develop
+      - staging
+      - 'feature/**'
+    types: [labeled]
+
+jobs:
+  add-reviewers:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: kentaro-m/auto-assign-action@v1.2.1
+        if: ${{ github.event.pull_request.labels[0] != null && contains(github.event.pull_request.labels.*.name, 'be-team-review') }}
+        with:
+          configuration-path: '.github/workflows/sync-auto_assign_be_config.yml'
+      - uses: kentaro-m/auto-assign-action@v1.2.1
+        if: ${{ github.event.pull_request.labels[0] != null && contains(github.event.pull_request.labels.*.name, 'fe-team-review') }}
+        with:
+          configuration-path: '.github/workflows/sync-auto_assign_fe_config.yml'

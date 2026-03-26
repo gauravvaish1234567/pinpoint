@@ -1,0 +1,197 @@
+// PDP Details
+.catalog-product-view {
+  .column.main {
+    display: flex;
+    justify-content: space-between;
+    flex-flow: row wrap;
+    align-items: flex-start;
+  }
+
+  .product-info-main {
+    flex: 1;
+    flex-basis: span(8);
+    order: 2;
+  }
+
+  .product-info-stock-sku {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    margin: 0 0 16px;
+    .value {
+      display: inline-block;
+    }
+  }
+
+  .rating-summary {
+    margin: 0 0 16px;
+
+    .label {
+      @extend %visually-hidden;
+    }
+  }
+
+  .reviews-actions {
+    display: none;
+  }
+
+  .rating-result {
+    background-color: $border;
+    height: 20px;
+    width: 100px;
+    position: relative;
+
+    &::before {
+      content: "";
+      width: 100px;
+      height: 20px;
+      display: block;
+      position: absolute;
+      top: 0;
+      left: 0;
+      background: url("../images/icons/star-stencil2.svg") 50% 50% no-repeat;
+      background-size: contain;
+      z-index: 10;
+    }
+
+    span {
+      background-color: $primary;
+      height: 20px;
+      display: block;
+      position: relative;
+      top: 0;
+      left: 0;
+
+      span {
+        @extend %visually-hidden;
+      }
+    }
+  }
+
+  .box-tocart {
+    .fieldset {
+      margin: 32px 0 0;
+    }
+    .label {
+      display: none;
+    }
+    .actions {
+      margin: 30px 0 0;
+      button {
+        @include breakpoint($desktop) {
+          width: span(8);
+        }
+      }
+    }
+  }
+
+  .qty-wrapper {
+    @include quantityBox;
+    @include inputQuantity;
+    @include resetQuantity;
+    display: flex;
+    flex-direction: row;
+    width: auto;
+    font-size: 0;
+    margin: 0 16px 0 0;
+
+    input {
+      color: $text;
+      margin: 0;
+      border-color: $border;
+    }
+
+    button {
+      background: $white;
+      padding: 0;
+      color: $textLight;
+      text-align: center;
+      width: 40px;
+      border: solid 1px $border;
+      @include breakpoint($desktop) {
+        background: none;
+      }
+
+      span {
+        font-size: 14px;
+        font-weight: normal;
+        color: $headingText;
+        @include breakpoint($desktop) {
+          text-decoration: underline;
+        }
+      }
+      &:first-child {
+        border-radius: 4px 0 0 4px;
+      }
+      &:last-child {
+        border-radius: 0 4px 4px 0;
+      }
+    }
+  }
+
+  .product.info.detailed {
+    flex-basis: span(16);
+    order: 3;
+    margin: 80px 0 0;
+
+    .data.item.title {
+      a {
+        padding: 16px 0;
+        border-bottom: solid 1px $border;
+        font-weight: 600;
+        display: block;
+        &:hover {
+          text-decoration: none;
+        }
+      }
+      .counter {
+        background: $primary;
+        color: $white;
+        padding: 4px 8px;
+      }
+    }
+
+    .data.item.content {
+      padding: 30px 0;
+      .additional-attributes {
+        padding: 0;
+        caption {
+          display: none;
+        }
+        td:first-of-type {
+          @include breakpoint($desktop) {
+            border: 0;
+          }
+        }
+        tr:last-of-type td:last-of-type {
+          @include breakpoint($desktop) {
+            padding-bottom: 16px;
+          }
+        }
+        th {
+          padding: 9px;
+          display: none;
+          @include breakpoint($desktop) {
+            display: table-cell;
+          }
+        }
+        td {
+          padding: 9px;
+        }
+      }
+    }
+
+  }
+
+  .block.upsell {
+    flex-basis: span(16);
+    order: 4;
+    margin: 80px 0 0;
+  }
+
+  .block.related {
+    flex-basis: span(16);
+    order: 5;
+    margin: 80px 0 0;
+  }
+}

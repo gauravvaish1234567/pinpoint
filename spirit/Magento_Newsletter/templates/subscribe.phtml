@@ -1,0 +1,49 @@
+<?php
+/**
+ * Copyright © Magento, Inc. All rights reserved.
+ * See COPYING.txt for license details.
+ */
+
+/** @var \Magento\Newsletter\Block\Subscribe $block */
+?>
+
+<!-- 
+  For column layout:
+  class="newsletter newsletter--column">
+-->
+
+<div class="newsletter">
+  <div class="newsletter__content">
+    <h2 class="newsletter__heading">
+      <?= __('Sign Up for our newsletter') ?>
+    </h2>
+
+    <p class="newsletter__sub-heading">
+      <?= __('Get the latest product news and updates.') ?>
+    </p>
+  </div>
+
+  <form class="newsletter__form" novalidate method="post"
+      action="<?= $block->escapeUrl($block->getFormActionUrl()) ?>"
+      data-mage-init='{"validation": {"errorClass": "mage-error"}}'
+      id="newsletter-validate-detail">
+      
+      <label class="newsletter__label" for="newsletter">
+          <span class="newsletter__label-text">
+              <?= __('Newsletter:') ?>
+          </span>
+
+          <input name="email" type="email" id="newsletter" class="newsletter__input"
+                  placeholder="<?= $block->escapeHtml(__('Enter your email address')) ?>"
+                  data-mage-init='{"mage/trim-input":{}}'
+                  data-validate="{required:true, 'validate-email':true}" />
+      </label>
+
+      <button class="action subscribe primary newsletter__button"
+              title="<?= __('Subscribe') ?>"
+              type="submit"
+              aria-label="Subscribe">
+        <?= __('Subscribe') ?>
+      </button>
+  </form>
+</div>

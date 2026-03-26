@@ -1,0 +1,18 @@
+<widgets xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Widget:etc/widget.xsd">
+    <widget class="Pinpoint\CarouselManager\Block\Widget\Carousel" id="pinpoint_carousel">
+        <label>Carousel Widget</label>
+        <description>This is a carousel widget</description>
+        <parameters>
+            <parameter name="title" xsi:type="text" required="true" visible="true" sort_order="10">
+                <label translate="true">Title</label>
+            </parameter>
+            <parameter name="carousel" xsi:type="select" source_model="Pinpoint\CarouselManager\Model\Source\Carousel" required="true"  visible="true" sort_order="20" >
+                <label translate="true">Carousel</label>
+            </parameter>
+            <parameter name="template" xsi:type="text" required="false" visible="true" sort_order="30">
+                <label translate="true">Custom Template</label>
+            </parameter>
+        </parameters>
+    </widget>
+</widgets>

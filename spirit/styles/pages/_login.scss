@@ -1,0 +1,60 @@
+.login-container {
+  display: flex;
+  flex-flow: column nowrap;
+  margin-bottom: 133px;
+  @include breakpoint($desktop) {
+    flex-flow: row nowrap;
+    justify-content: space-between;
+  }
+
+  .block-customer-login,
+  .block-new-customer {
+    width: 100%;
+    flex-basis: span(4);
+    border-radius: 4px;
+    padding: 32px;
+    @include breakpoint($desktop) {
+      flex-basis: span(8);
+    }
+  }
+
+  .block-new-customer {
+    border: 1px solid $border;
+    padding: 32px;
+
+    .block-title {
+      font-size: 24px;
+      font-weight: 600;
+      line-height: 32px;
+      color: $headingText;
+      margin-bottom: 32px;
+      @include breakpoint($desktop) {
+        font-size: 32px;
+        line-height: 40px;
+      }
+    }
+
+    .block-content {
+      font-size: 14px;
+      line-height: 22px;
+      border: 0;
+
+      &,
+      a {
+        color: $text;
+        text-decoration: none;
+      }
+
+      .action {
+        @extend button;
+        margin-top: 32px;
+
+        &.create {
+          @extend .action-register;
+          text-align: center;
+        }
+      }
+    }
+  }
+}
+

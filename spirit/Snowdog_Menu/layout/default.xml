@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<page layout="3columns" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+  <body>
+    <referenceContainer name="page.wrapper">
+      <block name="main.menu" class="Snowdog\Menu\Block\Menu" after="header.container">
+        <arguments>
+          <argument name="menu" xsi:type="string">main-menu</argument>
+        </arguments>
+      </block>
+      <block class="Magento\Framework\View\Element\Template" name="main.menu.screen" after="-" template="Snowdog_Menu::screen.phtml" />
+    </referenceContainer>
+
+    <referenceBlock name="navigation.sections" remove="true" />
+  </body>
+</page>

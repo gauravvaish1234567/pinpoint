@@ -1,0 +1,119 @@
+//
+// Layout "resets"
+//
+
+body {
+  box-sizing: border-box;
+
+  * {
+    box-sizing: inherit;
+  }
+}
+
+
+//
+// 100% width page blocks
+// With _no_ gutter
+//
+
+%full-width-no-buffer,
+.page-footer {
+  width: 100%;
+  max-width: 100%;
+  padding: 0;
+}
+
+//
+// 100% width page blocks
+// _With_ outer gutter/buffer
+//
+
+%full-width-with-buffer,
+.page-header,
+.panel.wrapper,
+.page-main {
+  width: 100%;
+  max-width: 100%;
+  padding: 0 var(--window-buffer);
+}
+
+.page-wrapper {
+  display: flex;
+  min-height: 100vh;
+  flex-direction: column;
+}
+
+.page-main {
+  flex: 1;
+}
+
+//
+// Constrained page blocks
+// These are the containers for Alt Grid to make its calculations
+// Keep adding containers here or set them in individual partials as required
+// @extend %grid-container, or,
+// @include container();
+//
+
+%grid-container,
+.header.content,
+.footer.content,
+.columns,
+.page-title-wrapper,
+.breadcrumbs,
+.page.messages {
+  width: 100%;
+  max-width: 100%;
+  padding: 0;
+
+  @include breakpoint($desktop) {
+    max-width: var(--grid-max);
+    margin: 0 auto;
+    padding: 0;
+  }
+}
+
+.page-layout-2columns-left {
+
+  .columns {
+    display: flex;
+    flex-flow: row wrap;
+    justify-content: space-between;
+  }
+
+  .column.main {
+    flex-basis: 100%;
+
+    @include breakpoint($desktop) {
+      flex-basis: span(12);
+      order: 2;
+    }
+  }
+
+  .sidebar {
+
+    @include breakpoint($desktop) {
+      flex-basis: span(4);
+      order: 1;
+    }
+  }
+}
+
+
+// Vertical spacers might be more useful as mixins
+//
+%vertical-spacer-top,
+.vertical-spacer-top {
+  margin-top: 24px;
+  @include breakpoint($desktop) {
+    margin-top: 48px;
+  }
+}
+
+%vertical-spacer-bottom,
+.vertical-spacer-bottom {
+  margin-bottom: 24px;
+  @include breakpoint($desktop) {
+    margin-bottom: 48px;
+  }
+}

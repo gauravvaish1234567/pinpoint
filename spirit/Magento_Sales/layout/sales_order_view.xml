@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Copyright © Magento, Inc. All rights reserved.
+ * See COPYING.txt for license details.
+ */
+-->
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <referenceContainer name="content">
+            <container name="main.title.container" htmlTag="div" htmlClass="main-title-container" before="order_details_container">
+                <block class="Magento\Framework\View\Element\Text" name="main.title">
+                    <arguments>
+                        <argument name="text" xsi:type="string"><![CDATA[<h1>Order Details</h1>]]></argument>
+                    </arguments>
+                </block>
+            </container>
+            <container name="order_details_container" htmlTag="div" htmlClass="order-details-container" before="-"></container>
+        </referenceContainer>
+        <move element="page.main.title" destination="order_details_container" before="-" />
+        <move element="sales.order.view" destination="order_details_container" after="page.main.title" />
+        <move element="sales.order.info" destination="content" after="order_details_container" />
+    </body>
+</page>

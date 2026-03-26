@@ -1,0 +1,110 @@
+<?xml version="1.0" ?>
+<schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">
+	<table comment="pinpoint_carouselmanager_carousel Table" engine="innodb" name="pinpoint_carouselmanager_carousel" resource="default">
+		<column comment="Entity Id" identity="true" name="carousel_id" nullable="false" padding="10" unsigned="true" xsi:type="int"/>
+		<constraint referenceId="PRIMARY" xsi:type="primary">
+			<column name="carousel_id"/>
+		</constraint>
+
+		<column xsi:type="varchar" name="name" nullable="false" length="255" comment="Name"/>
+
+		<column xsi:type="varchar" name="identifier" nullable="false" length="255" comment="identifier"/>
+
+		<column xsi:type="varchar" name="transition_type" nullable="true" length="255" comment="Transition"/>
+
+		<column xsi:type="int" name="transition_speed" padding="10" unsigned="true" nullable="true" comment="Transition Speed"/>
+
+		<column xsi:type="text" name="store_ids" nullable="false" comment="Store IDs"/>
+
+		<column name="css_styles" nullable="true" xsi:type="text"/>
+
+	</table>
+
+	<table comment="pinpoint_carouselmanager_slide Table" engine="innodb" name="pinpoint_carouselmanager_slide" resource="default">
+		<column comment="Entity Id" identity="true" name="slide_id" nullable="false" padding="10" unsigned="true" xsi:type="int"/>
+		<constraint referenceId="PRIMARY" xsi:type="primary">
+			<column name="slide_id"/>
+		</constraint>
+
+		<column xsi:type="varchar" name="title" nullable="false" length="255" comment="Slide Title"/>
+
+		<column xsi:type="varchar" name="mobile_title" nullable="false" length="255" comment="Mobile Slide Title"/>
+
+		<column xsi:type="varchar" name="title_style" nullable="false" comment="Slide Title Style"/>
+
+        <column xsi:type="varchar" name="header_style" nullable="false" comment="Header Style"/>
+
+		<column xsi:type="varchar" name="title_colour" nullable="false"  comment="Title Colour Option"/>
+
+		<column xsi:type="varchar" name="title_font" length="255" nullable="false"  comment="Title Font Option"/>
+
+		<column xsi:type="varchar" name="body" nullable="true" length="255" comment="Slide Body"/>
+
+		<column xsi:type="varchar" name="mobile_body" nullable="true" length="255" comment="Mobile Slide Body"/>
+
+		<column xsi:type="int" name="body_style" padding="10" unsigned="true" nullable="true" comment="Slide Body Style"/>
+
+		<column xsi:type="varchar" name="body_colour" nullable="true"  comment="Body Colour Option"/>
+
+		<column xsi:type="varchar" name="body_font" length="255" nullable="false" comment="Body Font Option"/>
+
+        <column xsi:type="text" name="video_id" nullable="true" comment="Video ID"/>
+
+		<column xsi:type="text" name="background_image" nullable="true" comment="Background Image"/>
+
+		<column xsi:type="text" name="background_image_link" nullable="true" comment="Background Image Link"/>
+
+		<column xsi:type="text" name="mobile_background_image" nullable="true" comment="Mobile Background Image"/>
+
+		<column xsi:type="varchar" name="background_colour" nullable="true" length="255" comment="Background Colour"/>
+
+		<column xsi:type="text" name="margins_and_padding" nullable="true" comment="Margin and padding between items"/>
+		<column xsi:type="text" name="layout" nullable="true" comment="Layout"/>
+
+		<column xsi:type="text" name="mobile_margins_and_padding" nullable="true" comment="Margin and padding between items"/>
+		<column xsi:type="text" name="mobile_layout" nullable="true" comment="Layout"/>
+
+		<column xsi:type="int" name="cta_number" padding="10" unsigned="true" nullable="false"  comment="CTA Number"/>
+
+		<column xsi:type="int" name="sort_order" padding="10" unsigned="true" nullable="false"  comment="Sort Order"/>
+
+		<column comment="Carousel Id" identity="false" name="carousel_id" nullable="false" padding="10" unsigned="true" xsi:type="int"/>
+
+		<constraint xsi:type="foreign" referenceId="PINPOINT_CAROUSEL_ID_FOREIGN"
+					table="pinpoint_carouselmanager_slide" column="carousel_id" referenceTable="pinpoint_carouselmanager_carousel"
+					referenceColumn="carousel_id" onDelete="CASCADE"/>
+	</table>
+
+	<table comment="pinpoint_carouselmanager_slide_cta Table" engine="innodb" name="pinpoint_carouselmanager_slide_cta" resource="default">
+		<column comment="Entity Id" identity="true" name="slide_cta_id" nullable="false" padding="10" unsigned="true" xsi:type="int"/>
+		<constraint referenceId="PRIMARY" xsi:type="primary">
+			<column name="slide_cta_id"/>
+		</constraint>
+
+		<column xsi:type="varchar" name="text" nullable="false" length="255" comment="CTA Text"/>
+
+		<column xsi:type="varchar" name="mobile_text" nullable="false" length="255" comment="CTA Text"/>
+
+		<column xsi:type="int" name="button_type" padding="10" unsigned="true" nullable="false" comment="Button Type"/>
+
+		<column xsi:type="text" name="link" nullable="true" comment="CTA Link"/>
+
+		<column xsi:type="text" name="event_action" nullable="true" comment="Google Analytics Event Action"/>
+
+        <column xsi:type="text" name="event_category" nullable="true" comment="Google Analytics Event Category"/>
+
+		<column xsi:type="varchar" name="border_colour" nullable="false" comment="Border Colour"/>
+
+		<column xsi:type="varchar" name="border_background_colour" nullable="false" comment="Border Background Colour"/>
+
+		<column xsi:type="text" name="target" nullable="true" comment="Target"/>
+
+		<column xsi:type="int" name="sort_order" padding="10" unsigned="true" nullable="true"  comment="Sort Order"/>
+
+		<column comment="Slide Id" identity="false" name="slide_id" nullable="false" padding="10" unsigned="true" xsi:type="int"/>
+
+		<constraint xsi:type="foreign" referenceId="PINPOINT_CAROUSEL_SLIDE_ID_FOREIGN"
+					table="pinpoint_carouselmanager_slide_cta" column="slide_id" referenceTable="pinpoint_carouselmanager_slide"
+					referenceColumn="slide_id" onDelete="CASCADE"/>
+	</table>
+</schema>

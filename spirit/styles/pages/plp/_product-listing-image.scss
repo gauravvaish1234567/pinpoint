@@ -1,0 +1,25 @@
+.category-view {
+  position: relative;
+  @include breakpoint($desktop) {
+    max-width: var(--grid-max);
+    margin: 0 auto 32px;
+  }
+  .category-description {
+    position: absolute;
+    top: 0;
+    height: 100%;
+    padding: 32px;
+    @include breakpoint($desktop) {
+      div[data-appearance="contained"] {
+        width: 50%;
+      }
+    }
+    .pagebuilder-button-primary:hover {
+      color: $white;
+      text-decoration: none;
+    }
+    p {
+      margin-bottom: 16px;
+    }
+  }
+}

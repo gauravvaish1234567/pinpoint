@@ -1,0 +1,8 @@
+<div class="message-bar-container">
+    <?php
+    echo $this->getLayout()
+        ->createBlock('Magento\Cms\Block\Block')
+        ->setBlockId('message_bar')
+        ->toHtml();
+    ?>
+</div>

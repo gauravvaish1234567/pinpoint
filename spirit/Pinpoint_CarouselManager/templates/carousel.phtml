@@ -1,0 +1,66 @@
+<?php
+  /** @var $block \Pinpoint\CarouselManager\Block\Carousel */
+  $carousel = $block->getCarousel();
+  $slides = $carousel->getSlides();
+?>
+
+<div class="slick slick-slider carousel-main" style="border: 1px solid red;">
+  <?php foreach ($slides as $slide): ?>
+    <?php $callToActionLabel = $block->getSlideProp($slide, 'cta') ?>
+    <?php $callToActionLink = $block->getSlideProp($slide, 'link') ?>
+    <?php $callToActionBoxBackground = "#".$block->getSlideProp($slide, 'cta_background_color') ?>
+    <?php $callToActionLabelColor = "#".$block->getSlideProp($slide, 'cta_text_color') ?>
+    <?php $imageurl = $block->getImageUrl($slide, 'image') ?>
+    <?php $mobileImageUrl = $block->getImageUrl($slide, 'mobile_image') ?>
+    <?php $videoID = $block->getVimeoId($slide, 'video') ?>
+    <?php $videoMobile = $block->getSlideProp($slide, 'mobile_video') ?>
+
+    <div class="carouse-main__slide">
+      <h2 class="carousel-main__title">
+        Title:
+        <?php echo $block->getSlideProp($slide, 'title', 'Default Title') ?>
+      </h2>
+
+      <p class="carousel-main__description">
+        Description:
+        <?php echo $block->getSlideProp($slide, 'description', 'Default Description') ?>
+      </p>
+
+      <?php if ($imageurl): ?>
+        <picture class="carousel-main__image">
+          <source srcset="<?php echo $mobileImageUrl ?>" media="(max-width: 768px)">
+          <source srcset="<?php echo $imageurl ?>">
+          <img srcset="<?php echo $imageurl ?>" alt="<?php echo $block->getSlideProp($slide, 'title', 'Default Title') ?>">
+        </picture>
+        <?php else: ?>
+
+        <?php if($videoID) : ?>
+          <div class="carousel-main__video" style="padding:43.26% 0 0 0;position:relative;" data-video-start="4">
+            <iframe src="https://player.vimeo.com/video/<?=$videoID?>?api=1&byline=0&portrait=0&title=0&background=1&mute=1&loop=1&autoplay=0&id=<?=$videoID?>" style="position:absolute;top:0;left:0;width:100%;height:100%;"
+            frameborder="0" allow="autoplay; fullscreen" webkitallowfullscreen mozallowfullscreen allowfullscreen></iframe>
+          </div>
+        <?php endif; ?>
+      <?php endif; ?>
+
+      <?php if ($callToActionLabel AND $callToActionLink): ?>
+        <div class="carousel-main__cta" 
+          <?php  echo (!is_null($callToActionBoxBackground)? 'style="background-color: '.$callToActionBoxBackground.';"' : ''); ?>
+        >
+          <a href="<?php echo $callToActionLink ?>" target="_blank" 
+            <?php echo (!is_null($callToActionLabelColor)? 'style="color: '.$callToActionLabelColor.';"' : ''); ?>
+
+            <?php if ($slide->getEventCategory() && $slide->getEventAction()): ?>
+              onclick="if ('ga' in window) { ga.getAll()[0].send('event', '<?= $slide->getEventCategory() ?>', '<?= $slide->getEventAction() ?>', '<?= $slide->getTitle() ?>'); }"
+            <?php endif; ?>
+          >
+            <?php echo $callToActionLabel ?>
+          </a>
+        </div>
+      <?php endif; ?>
+    </div>
+  <?php endforeach; ?>
+</div>
+
+<?php if($block->getCMSBlock()) {
+  echo $block->getCMSBlock();
+}?>

@@ -1,0 +1,31 @@
+{
+  "name": "pinpoint/spirit",
+  "description": "Spirit :: A boilerplate frontend theme for Magento 2",
+  "type": "magento2-theme",
+  "version": "0.0.18",
+  "require": {
+    "pinpoint/module-storeinfo": "^0.0.2",
+    "pinpoint/module-checkoutsuccess": "^0.0.1",
+    "pinpoint/module-boilerplateuisheet": "^1.0.0",
+    "pinpoint/magento2-fast-product-images": "1.0.2",
+    "pinpoint/module-sortbyprice": "^1.0",
+    "pinpoint/module-carouselmanager-v2": "^1.0",
+    "snowdog/module-menu": "^2.11"
+  },
+  "autoload": {
+    "files": [
+      "registration.php"
+    ]
+  },
+  "repositories": {
+    "pinpoint": {
+      "type": "composer",
+      "url": "https://packages.pinpointdesigns.co.uk/"
+    }
+  },
+  "config": {
+    "preferred-install": "dist",
+    "sort-packages": true,
+    "secure-http": false
+  }
+}

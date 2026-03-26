@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Copyright © Magento, Inc. All rights reserved.
+ * See COPYING.txt for license details.
+ */
+-->
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" layout="2columns-left" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <update handle="customer_account"/>
+    <body>
+
+        <!-- Move Recent orders to top of account dashbaord-->
+        <!-- <move element="customer_account_dashboard_top" destination="content" before="customer_account_dashboard_info" /> -->
+
+        <referenceBlock name="wish-list-link" remove="true" />
+        <referenceBlock name="sale.reorder.sidebar" remove="true"/>
+
+<move element="page.main.title" destination="content" before="customer_account_dashboard_info" />
+
+    </body>
+</page>

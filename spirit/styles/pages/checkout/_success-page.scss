@@ -1,0 +1,259 @@
+.checkout-onepage-success {
+  #registration br {
+    display: none;
+  }
+}
+
+.checkout-success {
+  margin: 60px 0 0;
+
+  &__heading {
+    @include fontSize(32px);
+    margin: 0 0 32px;
+    @include breakpoint($desktop) {
+      @include fontSize(48px);
+      margin: 0 0 48px;
+    }
+  }
+
+  &__sub-heading {
+    @include fontSize(24px);
+    margin: 0 0 32px;
+    @include breakpoint($desktop) {
+      @include fontSize(32px);
+    }
+  }
+
+  &__inner {
+    display: flex;
+    flex-direction: column;
+    @include breakpoint($desktop) {
+      flex-direction: row;
+      align-items: flex-start;
+    }
+  }
+
+  &__left-col {
+    order: 2;
+    margin-top: 24px;
+    @include breakpoint($desktop) {
+      width: span(10);
+      margin: 0 gutter() 0 0;
+      order: -1;
+    }
+  }
+
+  &__map {
+    margin: 32px 0 0;
+  }
+
+  &__order-confirmation {
+    border-radius: 4px;
+    border: 1px solid $border;
+    padding: 32px;
+    background: $background-light;
+    margin: 0 0 24px;
+    &.desktop {
+      display: none;
+      @include breakpoint($desktop) {
+        display: block;
+      }
+    }
+    &.mobile {
+      @include breakpoint($desktop) {
+        display: none;
+      }
+      display: block;
+    }
+    p {
+      @include fontSize(14px);
+    }
+  }
+
+  &__order-details {
+    border: 1px solid $border;
+    border-radius: 4px;
+
+    p {
+      @include fontSize(14px);
+    }
+
+    &-section {
+      padding: 24px 32px;
+      border: 0;
+      border-bottom: 1px solid $border;
+
+      &:last-child {
+        border: 0;
+      }
+    }
+
+    &-title {
+      strong {
+        font-weight: 600;
+        margin: 0 0 8px;
+        display: block;
+      }
+    }
+  }
+
+  &__right-col {
+    border-radius: 4px;
+    margin: 0;
+
+    @include breakpoint($desktop) {
+      width: span(6);
+      margin: 0;
+    }
+
+    &-section {
+      @include fontSize(14px);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      color: $black;
+      @include breakpoint($desktop) {
+        border: 1px solid $border;
+      }
+      .ch-item-details {
+        display: flex;
+        flex-direction: row;
+        margin-bottom: 8px;
+        .product-item-photo {
+          width: 64px;
+          margin: 0 16px 0 0;
+        }
+        .price-qty {
+          margin-left: auto;
+          .qty {
+            @include fontSize(12px);
+            border-radius: 3px;
+            border: 1px solid $border;
+            padding: 2px 5px 3px;
+            line-height: 1;
+            margin: 8px 0 0;
+          }
+        }
+      }
+
+      .col.price {
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+        padding: 8px 0;
+      }
+
+      &:first-child {
+        flex-direction: row;
+        border-bottom: 0;
+        border-radius: 4px 4px 0 0;
+      }
+
+      &:nth-child(2) {
+        border-bottom: 0;
+      }
+
+      &:last-child {
+        border-top: 0;
+        border-radius: 0 0 4px 4px;
+      }
+    }
+  }
+
+  .success-order-totals {
+    flex-direction: column;
+
+    &__row {
+      margin: 8px 0;
+      display: flex;
+      justify-content: space-between;
+
+      &.last {
+        font-weight: 600;
+      }
+    }
+  }
+
+  &__buttons {
+    margin: 32px 0 60px;
+    padding: 0;
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+
+    @include breakpoint($desktop) {
+      width: span(10);
+      padding: 0 32px;
+    }
+
+    .continue {
+      background-color: $text;
+      color: $white;
+    }
+
+    .action {
+      width: 49%;
+      text-align: center;
+    }
+  }
+
+  .sidebar-cart {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    width: 100%;
+
+    &__item {
+      padding: 0;
+    }
+
+    &__toggle-content {
+      display: none;
+    }
+  }
+
+  .options.active {
+    .sidebar-cart__toggle-content {
+      display: block;
+    }
+  }
+
+  .product-image-wrapper {
+    padding: 0; // overwrite inline
+  }
+
+  .actions-toolbar {
+    padding: 32px 0;
+    @include breakpoint($desktop) {
+      padding: 32px;
+    }
+    .primary {
+      display: flex;
+      justify-content: space-evenly;
+    }
+    .action {
+      @include fontSize(12px);
+      @include breakpoint($desktop) {
+        @include fontSize(14px);
+      }
+      width: 46%;
+      text-align: center;
+      &.create {
+        background: $secondary;
+        color: $white;
+      }
+    }
+  }
+
+}
+
+#map-desktop,
+#map-mobile {
+  height: 350px;
+  width: 100%;
+}
+
+.leaflet-control-attribution {
+  display: none;
+}

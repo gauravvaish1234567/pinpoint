@@ -1,0 +1,79 @@
+.catalogsearch-advanced-index {
+  .form.search.advanced {
+    border: 1px solid $border;
+    padding: 32px;
+    margin-bottom: 32px;
+    .fieldset {
+      border: 0;
+      .legend {
+        @include fontSize(24px);
+      }
+      .field {
+        margin-bottom: 16px;
+      }
+      .field.price {
+        margin-bottom: 0;
+        margin-top: 16px;
+        .control {
+          float: left;
+          .range.price.fields {
+            .field.no-label {
+              float: left;
+              width: 55%;
+              @include breakpoint($desktop) {
+                width: auto;
+              }
+              .control {
+                padding-right: 32px;
+                &::after {
+                  content: "\2013";
+                  display: inline-block;
+                  position: absolute;
+                  right: 0;
+                  text-align: center;
+                  top: 10px;
+                  width: 32px;
+                }
+              }
+            }
+            .field.with-addon.no-label {
+              float: left;
+              width: 45%;
+              @include breakpoint($desktop) {
+                width: auto;
+              }
+              .control {
+                padding-right: 0;
+              }
+              .control::after {
+                content: "";
+              }
+            }
+          }
+        }
+      }
+    }
+    .actions-toolbar {
+      padding: .75em;
+    }
+  }
+}
+
+.catalogsearch-advanced-result {
+  .columns {
+    .column.main {
+      width: 100%;
+      flex-basis: unset;
+      .search.found,
+      .search.summary,
+      .message.notice {
+        padding: 12px;
+        background-color: $background-light;
+        margin-bottom: 2px;
+      }
+      .search.results {
+        margin-top: 16px;
+      }
+    }
+  }
+}

@@ -1,0 +1,235 @@
+<?php /* @var $block \Pinpoint\CheckoutSuccesse\Block\Onepage\Success */?>
+<?php
+$order = $block->getLastOrder();
+$items = $order->getAllItems();
+$mapShippingAddress = $order->getShippingAddress() ? $block->addressToString($order->getShippingAddress(), ['street', 'city', 'region', 'country_id', 'postcode']) : null;
+
+?>
+<div class="checkout-success">
+    <h1 class="checkout-success__heading">
+        <?= __('Thank You for Your Purchase!'); ?>
+    </h1>
+
+    <div class="checkout-success__inner">
+        <div class="checkout-success__left-col">
+            <div class="checkout-success__order-confirmation desktop">
+                <h2 class="checkout-success__sub-heading">
+                    <?= __('Your Order is Confirmed') ?>
+                </h2>
+                <p>
+                    <?= __('We will email you an order confirmation with details and tracking information.') ?>
+                </p>
+
+                <div class="checkout-success__map">
+                    <?php if ($mapShippingAddress): ?>
+                    <div id="map-desktop">
+                        <p><?= __('Google Map here... ') . $mapShippingAddress; ?></p>
+                    </div>
+                    <?php endif; ?>
+                </div>
+            </div>
+
+            <div class="checkout-success__order-details">
+                <div class="checkout-success__order-details-section">
+                    <p class="checkout-success__order-details-title">
+                        <strong>
+                            <?= __('Payment Method') ?>
+                        </strong>
+                        <?= $block->getPaymentMethodTitle($order); ?>
+                    </p>
+                </div>
+
+                <div class="checkout-success__order-details-section">
+                    <p class="checkout-success__order-details-title">
+                        <strong>
+                            <?= __('Delivery Method')?>
+                        </strong>
+                        <?= $order->getShippingDescription(); ?>
+                    </p>
+                </div>
+
+                <div class="checkout-success__order-details-section">
+                    <p class="checkout-success__order-details-title">
+                        <strong><?= /* @escapeNotVerified */ __('Deliver To') ?></strong>
+                    </p>
+                        <div class="shipping-address">
+                                <?php if ($order->getShippingAddress()): ?>
+                                <p><?= /* @escapeNotVerified */ $block->getFormattedAddress($order->getShippingAddress()) ?></p>
+                                <?php else: ?><?= __('No shipping address') ?>
+                                <?php endif; ?>
+                        </div>
+                </div>
+
+                <div class="checkout-success__order-details-section">
+                    <p class="checkout-success__order-details-title">
+                        <strong>
+                            <?= /* @escapeNotVerified */ __('Billing Address') ?>
+                        </strong>
+                    </p>
+                        <div class="billing-address">
+                            <p><?= /* @escapeNotVerified */ $block->getFormattedAddress($order->getBillingAddress()) ?></p>
+                        </div>
+
+                </div>
+            </div>
+            <div class="actions-toolbar">
+                <div class="primary">
+                    <a class="action secondary create" href=""><span><?= /* @escapeNotVerified */ __('Create an Account') ?></span></a>
+                    <a class="action primary continue" href="<?= /* @escapeNotVerified */ $block->getContinueUrl() ?>"><span><?= /* @escapeNotVerified */ __('Continue Shopping') ?></span></a>
+                </div>
+            </div>
+        </div>
+
+        <div class="checkout-success__right-col">
+            <div class="checkout-success__order-confirmation mobile">
+                <h2 class="checkout-success__sub-heading">
+                    <?= __('Your Order is Confirmed') ?>
+                </h2>
+                <p>
+                    <?= __('We will email you an order confirmation with details and tracking information.') ?>
+                </p>
+
+                <div class="checkout-success__map">
+                    <?php if ($mapShippingAddress): ?>
+                        <div id="map-mobile">
+                            <p><?= __('Google Map here... ') . $mapShippingAddress; ?></p>
+                        </div>
+                    <?php endif; ?>
+                </div>
+            </div>
+            <?php if ($block->getRealOrderId()) :?>
+                <div class="checkout-success__right-col-section">
+                        <?= $block->escapeHtml(__('Order No. <span>%1</span>', $block->getRealOrderId()), ['span']) ?>
+                </div>
+            <?php endif;?>
+
+            <div class="checkout-success__right-col-section">
+                <?php foreach ($items as $_item): ?>
+                <?php if ($_item->getParentItem()) continue; ?>
+                <div class="ch-item-details">
+                <tr id="order-item-row-<?= /* @escapeNotVerified */ $_item->getId() ?>" class="order-item-row">
+                    <td class="col image textalign-left">
+                        <?php if ($_item->getProduct()->isVisibleInSiteVisibility()):?>
+                        <a href="<?= /* @escapeNotVerified */ $_item->getProduct()->getProductUrl() ?>"
+                           title="<?= $block->escapeHtml($_item->getName()) ?>"
+                           tabindex="-1"
+                           class="product-item-photo">
+                            <?php else:?>
+                            <span class="product-item-photo">
+                            <?php endif;?>
+                            <?= $block->getImage($_item, 'cart_page_product_thumbnail')->toHtml(); ?>
+                            <?php if ($_item->getProduct()->isVisibleInSiteVisibility()):?>
+                        </a>
+                    <?php else: ?>
+                        </span>
+                    <?php endif; ?>
+                    </td>
+                    <td class="col name textalign-left">
+                        <?php if ($_item->getProduct()->isVisibleInSiteVisibility()):?>
+                        <a href="<?= /* @escapeNotVerified */ $_item->getProduct()->getProductUrl() ?>"
+                           title="<?= $block->escapeHtml($_item->getName()) ?>"
+                           tabindex="-1"
+                           class="product-item-name">
+                            <?php else:?>
+                            <strong class="product name product-item-name">
+                                <?php endif; ?>
+                                <?= $block->escapeHtml($_item->getName()) ?>
+                                <?php if ($_item->getProduct()->isVisibleInSiteVisibility()):?>
+                        </a>
+                        <?php else:?>
+                            </strong>
+                        <?php endif; ?>
+                        <?= $block->escapeHtml($_item->getDescription()) ?>
+                    </td>
+                    <div class="price-qty">
+                        <td class="col price textalign-right" data-th="<?= $block->escapeHtml(__('Price')) ?>">
+                            <?= $block->getCurrencyFormat($_item->getPrice()) ?>
+                        </td>
+                    <tr>
+                        <div class="qty">
+                            <?php $options = $_item->getProductOptions(); ?>
+                            <?php if (isset($options['attributes_info'])): ?>
+                                <dl class="item-options">
+                                    <?php foreach ($options['attributes_info'] as $_option) : ?>
+                                        <dt><?= $block->escapeHtml($_option['label']) ?></dt>
+                                        <dd>
+                                            <?= nl2br($block->escapeHtml((isset($_option['print_value']) ? $_option['print_value'] : $_option['value']))) ?>
+                                        </dd>
+                                    <?php endforeach; ?>
+                                </dl>
+                            <?php elseif (isset($options['real_product_type']) && $options['real_product_type'] == 'downloadable'): ?>
+                                <dl class="item-options">
+                                    <dt><?= $block->escapeHtml(__('Downloads')) ?></dt>
+                                    <?php $downloadableLinks = $_item->getProduct()->getDownloadableLinks(); ?>
+                                    <dd>
+                                        <?php foreach ($downloadableLinks as $_link): ?>
+                                            <?php if (in_array($_link->getLinkId(), $options['links'])): ?>
+                                                <?= nl2br($block->escapeHtml($_link->getTitle())) ?><br>
+                                            <?php endif; ?>
+                                        <?php endforeach; ?>
+                                    </dd>
+                                </dl>
+                            <?php endif; ?>
+                            <td class="col qty textalign-center" data-th="<?= $block->escapeHtml(__('Qty')) ?>">
+                                <?= $block->escapeHtml(__('Qty: <span>%1</span>', $_item->getQtyOrdered()*1), ['span']) ?>
+                            </td>
+
+                        </div>
+                    </tr>
+                    </div>
+                </tr>
+                </div>
+                <?php endforeach; ?>
+            </div>
+
+            <div class="checkout-success__right-col-section">
+                    <div class="col price textalign-right" data-th="<?= $block->escapeHtml(__('Sub Total')) ?>">
+                        <?= $block->escapeHtml(__('Sub Total <span>%1</span>', $block->getCurrencyFormat($order->getSubtotal())), ['span']) ?>
+                    </div>
+                    <div class="col price textalign-right" data-th="<?= $block->escapeHtml(__('Delivery')) ?>">
+                        <?= $block->escapeHtml(__('Delivery <span>%1</span>', $block->getCurrencyFormat($order->getPayment()->getShippingAmount())), ['span']) ?>
+                    </div>
+                    <div class="col price textalign-right" data-th="<?= $block->escapeHtml(__('Order Total')) ?>">
+                        <?= $block->escapeHtml(__('Order Total <span>%1</span>', $block->getCurrencyFormat($order->getGrandTotal())), ['span']) ?>
+                    </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    require(['jquery', 'leaflet'], function ($, L) {
+        $(function() {
+            var latitude,
+                longitude;
+            data = {
+                "format": "json",
+                "addressdetails": 1,
+                "q": "108 holts crest way, leeds, LS12 2AG",
+                "limit": 1
+            };
+
+            $.ajax({
+                method: "GET",
+                url: "https://nominatim.openstreetmap.org",
+                data: data
+            })
+                .done(function(locationData) {
+                    latitude = locationData[0].lat;
+                    longitude = locationData[0].lon;
+
+                    fireMap();
+                });
+
+            var fireMap = function() {
+                var map = L.map('map').setView([lat, lon], 16);
+
+                L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(map);
+
+                L.marker([lat, lon], 16).addTo(map)
+                    .bindPopup('<strong>Delivery Address</strong>')
+                    .openPopup();
+            };
+        });
+    });
+</script>

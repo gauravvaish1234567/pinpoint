@@ -1,0 +1,198 @@
+#cookie-status {
+  display: none;
+}
+
+.message-bar-container {
+  width: 100%;
+  div[data-content-type="row"] {
+    width: 100%;
+    word-wrap: break-word;
+    > div:first-of-type {
+      min-height: 50px;
+    }
+    div[data-content-type="text"] {
+      max-width: var(--grid-max);
+      margin: 0 auto;
+      text-align: center;
+    }
+  }
+}
+
+.page-header {
+  padding-top: 16px;
+  padding-bottom: 16px;
+  z-index: 40;
+
+  .customer-menu {
+    width: 250px;
+    position: absolute;
+    top: 50px;
+    right: 0;
+    background-color: $white;
+    border: 1px solid $border;
+    border-radius: 4px;
+    padding: 16px;
+    list-style: none;
+    &::before {
+      content: "";
+      display: none;
+      position: absolute;
+      top: -22px;
+      right: 9px;
+      height: 0;
+      width: 0;
+      border: 11px solid;
+      border-color: transparent transparent $white transparent;
+      z-index: 99;
+      @include breakpoint($desktop) {
+        display: block;
+      }
+    }
+
+    &::after {
+      content: "";
+      display: none;
+      position: absolute;
+      top: -24px;
+      right: 8px;
+      height: 0;
+      width: 0;
+      border: 12px solid;
+      border-color: transparent transparent $border transparent;
+      z-index: 98;
+      @include breakpoint($desktop) {
+        display: block;
+      }
+    }
+    li {
+      margin-bottom: 12px;
+      a {
+        &:hover {
+          span {
+            box-shadow: inset 0 -2px 0 0 $primary;
+          }
+        }
+      }
+    }
+  }
+
+  .action.skip {
+    @extend %visually-hidden;
+  }
+
+  .header.content {
+    display: flex;
+    flex-flow: row wrap;
+    align-items: center;
+  }
+
+  .nav-toggle {
+    flex-basis: span(1);
+    margin-right: gutter();
+
+    &::before {
+      @include icon-svg-reset;
+      background: url("../images/icons/icon-menu.svg") 50% 50% no-repeat;
+      background-size: 24px;
+    }
+
+    @include breakpoint($desktop) {
+      display: none;
+    }
+
+    span {
+      @extend %visually-hidden;
+    }
+
+    &.open {
+
+      &::before {
+        background: url("../images/icons/icon-menu-close.svg") 50% 50% no-repeat;
+        background-size: 24px;
+      }
+    }
+  }
+
+  .logo {
+    flex-basis: span(2);
+    margin-right: gutter();
+    text-align: center;
+
+    .logo {
+      width: auto;
+      margin: 0;
+    }
+
+    img {
+      width: 100%;
+      height: auto;
+      max-width: 208px; // arbitrary number that happens to be 2 columns on a 480px wide screen
+    }
+
+    @include breakpoint($desktop) {
+      order: 2;
+      flex-basis: span(8);
+    }
+  }
+
+  .minicart-wrapper {
+    flex-basis: span(1);
+    text-align: right;
+
+    @include breakpoint($desktop) {
+      order: 4;
+      flex-basis: span(2);
+      display: flex;
+      flex-direction: row-reverse;
+      align-items: center;
+    }
+  }
+
+  .block-search {
+    @extend %vertical-spacer-top;
+    flex-basis: span(16);
+    margin: 16px 0 0;
+
+    @include breakpoint($desktop) {
+      flex-basis: span(4);
+      order: 1;
+      margin: 0;
+    }
+  }
+
+
+  .header.links {
+    display: none;
+    position: relative;
+    flex-direction: column;
+    order: 3;
+    flex-basis: span(1);
+    text-align: right;
+    list-style: none;
+    cursor: pointer;
+    @include breakpoint($desktop) {
+      display: flex;
+      flex-basis: span(2);
+    }
+    .my-account-dropdown {
+      .my-account-link {
+        font-weight: 600;
+        &:hover {
+          color: $primary;
+          text-decoration: underline;
+        }
+      }
+      .customer-menu {
+        display: none;
+      }
+    }
+    .my-account-dropdown.active {
+      .customer-menu {
+        display: block;
+      }
+    }
+    .authorization-link {
+      order: 10;
+    }
+  }
+}

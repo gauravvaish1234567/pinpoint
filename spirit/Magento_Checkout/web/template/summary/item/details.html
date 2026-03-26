@@ -1,0 +1,53 @@
+<!--
+/**
+ * Copyright © Magento, Inc. All rights reserved.
+ * See COPYING.txt for license details.
+ */
+-->
+
+<!-- ko foreach: getRegion('before_details') -->
+    <!-- ko template: getTemplate() --><!-- /ko -->
+<!-- /ko -->
+
+<div class="product-item-details">
+    <div class="product-item-inner">
+        <p class="sidebar-cart__product-name" data-bind="html: $parent.name"></p>
+    </div>
+
+    <!-- ko if: (JSON.parse($parent.options).length > 0)-->
+        <div class="product options" data-bind="mageInit: {'collapsible':{'openedState': 'active'}}">
+            <span data-role="title" class="sidebar-cart__toggle"><!-- ko i18n: 'Details' --><!-- /ko --></span>
+            <div data-role="content" class="sidebar-cart__toggle-content">
+                <div class="sidebar-cart__options">
+                    <!--ko foreach: JSON.parse($parent.options)-->
+                        <div class="sidebar-cart__options-row">
+                            <strong class="label" data-bind="text: label"></strong>
+                            <!-- ko if: ($data.full_view)-->
+                                <span class="values" data-bind="html: full_view"></span>
+                            <!-- /ko -->
+
+                            <!-- ko ifnot: ($data.full_view)-->
+                                <span class="values" data-bind="html: value"></span>
+                            <!-- /ko -->
+                        </div>
+                    <!-- /ko -->
+                </div>
+            </div>
+        </div>
+    <!-- /ko -->
+</div>
+
+<div class="sidebar-cart__price-qty">
+    <!-- ko foreach: getRegion('after_details') -->
+        <!-- ko template: getTemplate() --><!-- /ko -->
+    <!-- /ko -->
+
+    <div class="sidebar-cart__qty">
+        <span class="label"><!-- ko i18n: 'Qty:' --><!-- /ko --></span>
+        <span class="value" data-bind="text: $parent.qty"></span>
+    </div>
+</div>
+
+<!-- ko foreach: getRegion('item_message') -->
+  <!-- ko template: getTemplate() --><!-- /ko -->
+<!-- /ko -->

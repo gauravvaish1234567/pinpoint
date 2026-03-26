@@ -1,0 +1,108 @@
+// PDP Reviews
+[aria-labelledby="tab-label-reviews"] {
+  display: flex;
+  flex-direction: column;
+  @include breakpoint($desktop) {
+    flex-direction: row;
+  }
+}
+
+.block {
+  $this: &;
+
+  &.review-list {
+    padding: 0 30px 0 0;
+
+    #{$this}-title {
+      display: none;
+    }
+
+    .review-toolbar:first-child {
+      display: none;
+    }
+
+    .limiter {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      margin: 16px 0;
+    }
+
+    select {
+      width: 80px;
+      margin: 0 8px;
+    }
+
+    .items {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .review-item {
+      margin: 0 0 30px;
+      padding: 0 0 30px;
+      border-bottom: solid 1px $border;
+    }
+
+    .review-title {
+      display: none;
+    }
+
+    .review-details {
+      margin: 8px 0 0;
+    }
+
+    .review-date {
+      @include fontSize(12px);
+    }
+  }
+}
+
+.review-add {
+  width: span(8);
+  border: solid 1px $border;
+  padding: 30px;
+
+  .block-title {
+    margin: 0 0 16px;
+  }
+
+  fieldset {
+    border: 0;
+    padding: 0;
+    margin: 0;
+
+    legend {
+      display: none;
+    }
+
+    br {
+      display: none;
+    }
+  }
+
+  .review-field-rating {
+
+    .label {
+      margin: 0 0 8px;
+    }
+  }
+
+  .review-control-vote {
+    display: flex;
+    flex-direction: row;
+
+    label {
+      margin: 0 12px 0 0;
+
+      &::after {
+        display: none;
+      }
+
+      &:last-child {
+        margin: 0;
+      }
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+    "name": "pinpoint/module-checkoutsuccess",
+    "description": "",
+    "type": "magento2-module",
+    "license": "proprietary",
+    "authors": [
+        {
+            "name": "pinpoint",
+            "email": ""
+        }
+    ],
+    "minimum-stability": "dev",
+    "require": {},
+    "autoload": {
+        "psr-4": {
+            "Pinpoint\\CheckoutSuccess\\": ""
+        },
+        "files": [
+            "registration.php"
+        ]
+    }
+}

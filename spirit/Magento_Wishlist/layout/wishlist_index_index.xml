@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Copyright © Magento, Inc. All rights reserved.
+ * See COPYING.txt for license details.
+ */
+-->
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <update handle="customer_account"/>
+    <body>
+        <referenceContainer name="content">
+            <container name="wishlist.products.container" htmlTag="div" htmlClass="wishlist-products-container" before="-">
+                <container name="wishlist.button.container" htmlTag="div" htmlClass="wishlist-button-container" after="customer.wishlist"></container>
+            </container>
+        </referenceContainer>
+        <referenceContainer name="div.sidebar.additional" remove="true" />
+        <referenceBlock name="customer.wishlist.item.comment" remove="true" />
+        <referenceBlock name="customer.wishlist.item.review" remove="true" />
+
+        <move element="page.main.title" destination="content" before="wishlist.products.container" />
+        <move element="customer.wishlist.buttons" destination="wishlist.button.container" />
+        <move element="customer.wishlist" destination="wishlist.products.container" before="wishlist.button.container" />
+        <move element="customer.wishlist.item.name" destination="customer.wishlist.item.inner" before="-"></move>
+        <move element="customer.wishlist.item.price" destination="customer.wishlist.item.inner" after="customer.wishlist.item.name"></move>
+        <move element="customer.wishlist.item.actions" destination="customer.wishlist.item.inner" before="customer.wishlist.item.cart"></move>
+    </body>
+</page>

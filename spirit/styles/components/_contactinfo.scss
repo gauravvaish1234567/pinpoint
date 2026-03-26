@@ -1,0 +1,51 @@
+.block-contactinfo {
+  &.contact-info {
+    border: 1px solid $border;
+    padding: 32px;
+  }
+
+  .contact-info {
+    &__title {
+      font-size: 24px;
+      font-weight: 600;
+      line-height: 32px;
+      color: $headingText;
+      @include breakpoint($desktop) {
+        font-size: 32px;
+        line-height: 40px;
+      }
+    }
+
+    &__row {
+      color: $text;
+      margin-top: 32px;
+
+      .contact-info__title {
+        font-size: 16px;
+        font-weight: 600;
+        letter-spacing: 0;
+        line-height: 24px;
+        margin-bottom: 8px;
+      }
+    }
+
+    &__info {
+      margin-bottom: 8px;
+
+      &,
+      a {
+        @include fontSize(24px);
+        color: $textLight;
+        text-decoration: none;
+        letter-spacing: 0;
+        line-height: 32px;
+      }
+    }
+
+    &__text {
+      @include fontSize(14px);
+      letter-spacing: 0;
+      line-height: 22px;
+    }
+  }
+}

@@ -1,0 +1,90 @@
+//
+// Alt Grid
+//
+// This is a rip of Susy3 Grid calculations that uses CSS Variables rather than Sass Variables.
+// We need to use CSS variables so that we can change the Grid configuration at various breakpoints and use the `breakpoint-sass` syntax.
+// The Grid config is set using the CSS Variables in the _variables.scss file.
+//
+// The mixins below will enable you to use syntax that is very similar to Susy3 to set the widths of elements.
+// Most of the Susy3 API Functions are replicated below. If you need additional functionality please flag with Chris.
+//
+// Examples of usage at the bottom of the file.
+// 
+
+//
+// Set a container
+//
+// You can either add the selector to the appropriate list in _layout.scss or,
+// `@inlcude container();`
+// in your selector
+// 
+@mixin container() {
+  max-width: var(--grid-max);
+  margin: 0 auto;
+}
+
+//
+
+
+// 
+// Span
+// 
+// Set width of elements using the span sytnax. E.g.
+// `span(4)`
+// Would calculate the width of 4 columns and 3 gutters on the design.
+// Optionally you can add `wide` or `wider` to add one additional gutter or two additional gutters, if the design requires.
+// This can be used anywhere. Use it with `width`, `flex-basis`, `grid-template-columns`... etc... etc
+//
+@function span($span, $extra: none) {
+
+  // need to add "of" functionality e.g. span(6 of 12)
+
+  @if $extra == none {
+    @return calc(((#{$span} - 1) * var(--gutter)) + (100% - ((var(--columns) - 1) * var(--gutter))) / var(--columns) * #{$span});
+  }
+
+  @if $extra == wide {
+    @return calc((#{$span} * var(--gutter)) + (100% - ((var(--columns) - 1) * var(--gutter))) / var(--columns) * #{$span});
+  }
+
+  @if $extra == wider {
+    @return calc(((#{$span} + 1) * var(--gutter)) + (100% - ((var(--columns) - 1) * var(--gutter))) / var(--columns) * #{$span});
+  }
+}
+
+//
+
+// 
+// Gutter
+// 
+// If you need the width of a gutter, maybe for some margin or padding to seperate grid items, you use
+// `gutter()`
+// This is preferable over a hardcoded value or another variable that might equate to the same value.
+// If all gutters are represented by `gutter()` then we can easily change the gutter value in the config and it will update everywhere,
+// or, if necessary, we can add an extra breakpoint with it"s own value for gutter and it will similarly take effect everywhere.
+//
+@function gutter() {
+
+  @return var(--gutter);
+
+}
+
+//
+// Example usage
+//
+
+// .header.content {
+//  @include container();
+// }
+
+// .logo {
+//   width: span(2);
+//   display: block;
+//   margin-right: gutter();
+
+//   @include breakpoint($desktop) {
+//     width: span(4, wide);
+//   }
+// }
+
+// A more in-depth example can be found on this codepen - https://codepen.io/niftyda/pen/fb2f3e4e00c94d2a9574d512b1f6a9f5 (work in progress)

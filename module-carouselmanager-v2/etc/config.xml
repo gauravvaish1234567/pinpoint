@@ -1,0 +1,19 @@
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Store:etc/config.xsd">
+    <default>
+        <pinpoint_carouselmanager>
+            <limits>
+                <slides>3</slides>
+                <ctas>3</ctas>
+            </limits>
+            <fonts_available>
+                <arial>Arial</arial>
+                <helvetica>Helvetica</helvetica>
+                <sans-serif>sans-serif</sans-serif>
+                <times-new-roman><![CDATA[Times New Roman]]></times-new-roman>
+
+                <!-- The following entry is empty so it is not available -->
+                <unavailable-font></unavailable-font>
+            </fonts_available>
+        </pinpoint_carouselmanager>
+    </default>
+</config>

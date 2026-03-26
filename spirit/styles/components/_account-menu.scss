@@ -1,0 +1,171 @@
+.account-menu-header {
+  display: none;
+}
+
+.account-nav {
+  color: $headingText;
+  padding-bottom: 0;
+
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 22px;
+
+  @include breakpoint($desktop) {
+    padding: 0;
+  }
+
+  .hide {
+    display: none;
+  }
+
+  .delimiter {
+    width: calc(100% - 48px);
+    height: 1px;
+    background-color: $border;
+    display: block;
+    margin: 11px 24px;
+
+  }
+
+  .account-nav-title {
+    border-top: 1px solid $buttonBorder;
+    border-bottom: 1px solid $buttonBorder;
+    padding: 13px 24px;
+    display: grid;
+    grid-template-columns:  1fr 24px;
+    grid-gap: 8px;
+    align-items: center;
+    font-size: 14px;
+    line-height: 22px;
+    font-weight: bolder;
+    @include breakpoint($desktop) {
+      display: none;
+    }
+  }
+
+  .account-nav-content {
+    height: 0;
+    transition: height .3s ease-in-out;
+    overflow: hidden;
+    @include breakpoint($desktop) {
+      height: auto;
+    }
+
+    &.active {
+      height: 468px;
+    }
+
+    .nav.items {
+      padding-left: 0;
+      margin-bottom: 0;
+      margin-top: 0;
+      background-color: $shade;
+      border-bottom: 1px solid $buttonBorder;
+      @include breakpoint($desktop) {
+        border-bottom: 0;
+        padding-top: 12px;
+        padding-bottom: 16px;
+      }
+    }
+  }
+
+  .nav.item {
+    list-style: none;
+    @include breakpoint($desktop) {
+      padding: 8px 0;
+
+    }
+
+    a,
+    strong {
+      display: flex;
+      align-items: center;
+    }
+
+    strong {
+      border-left: 4px solid $primary;
+      padding-left: 20px;
+    }
+
+    a {
+      padding: 11px 24px;
+      color: $text;
+      font-weight: 400;
+      text-decoration: none;
+      @include breakpoint($desktop) {
+        padding: 0 24px;
+        &:hover {
+          padding: 0 20px;
+          border-left: 4px solid $fieldBorder;
+
+        }
+      }
+    }
+
+    a.signout-icon {
+      border-bottom-width: 1px;
+      @include breakpoint($desktop) {
+        border-bottom-width: 0;
+      }
+    }
+
+    &.current {
+      padding: 12px 24px 12px 0;
+      border-top-width: 0;
+      background-color: $shade;
+
+      @include breakpoint($desktop) {
+        border-left-width: 0;
+        border-right-width: 0;
+        border-top-width: 1px;
+        border-bottom-width: 0;
+        background-color: unset;
+      }
+
+      a {
+        padding: 0;
+        border: 0;
+      }
+    }
+
+    &:first-child {
+      a,
+      strong {
+        border-top-width: 0;
+        @include breakpoint($desktop) {
+          border-top-width: 1px;
+        }
+      }
+    }
+  }
+}
+
+div[id="account-menu-mobile"] .block .title {
+  box-shadow: 0 1px 2px 0 rgba(33, 43, 54, .1);
+
+  &::after {
+    height: 24px;
+    width: 24px;
+    content: " ";
+    background: url("../images/icons/icon-chevron.svg") no-repeat;
+    background-size: 24px 24px;
+    float: right;
+    transition: all .3s;
+    transform: rotate(180deg);
+    justify-self: right;
+    align-self: center;
+  }
+
+  strong {
+    align-self: center;
+  }
+}
+
+div[id="account-menu-mobile"] .block .title.active::after {
+  transform: rotate(0deg);
+}
+
+div[id="account-menu-mobile"] .block .title.active {
+  background-color: $shade;
+}

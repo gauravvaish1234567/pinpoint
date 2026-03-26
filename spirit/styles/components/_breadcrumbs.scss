@@ -1,0 +1,26 @@
+// Breadcrumbs
+.breadcrumbs {
+  padding: 0 24px;
+  @include breakpoint($desktop) {
+    padding: 0;
+  }
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: row;
+  }
+  li {
+    padding: 0 10px 0 0;
+    &::after {
+      content: "/";
+      padding: 0 10px;
+    }
+    &:last-child {
+      &::after {
+        display: none;
+      }
+    }
+  }
+}

@@ -1,0 +1,54 @@
+<?php
+/**
+ * Copyright © Magento, Inc. All rights reserved.
+ * See COPYING.txt for license details.
+ */
+
+// @codingStandardsIgnoreFile
+
+/** @var  $block \Magento\Sales\Block\Order\Item\Renderer\DefaultRenderer */
+$_item = $block->getItem();
+$imageHelper = $this->helper('\Magento\Catalog\Helper\Image');
+?>
+<li class="product-item" id="order-item-row-<?= /* @escapeNotVerified */ $_item->getId() ?>">
+    <div class="product">
+        <span class="product-image-container">
+            <span class="product-image-wrapper">
+                <img width="78" height="78" src="<?= $imageHelper->init($_item->getProduct(), 'product_base_image')->getUrl(); ?>" />
+            </span>
+        </span>
+
+        <div class="product-item-details">
+            <strong class="product-item-name">
+                <?= $block->escapeHtml($_item->getName()) ?>
+            </strong>
+            
+            <div class="product-item-inner">
+                <div class="detils-qty product-item-price">
+                    <span class="label">
+                        <?= $block->escapeHtml(__('Price')) ?>
+                    </span>
+
+                    <?= $block->getOrder()->formatPrice($block->getItem()->getPriceInclTax()) ?>
+                </div>
+
+                <div class="details-qty">
+                    <span class="label">
+                        <?= $block->escapeHtml(__('Quantity')) ?>
+                    </span>
+
+                    <span class="value">
+                        <?php if ($block->getItem()->getQtyOrdered() > 0): ?>
+                            <?= /* @escapeNotVerified */ $block->getItem()->getQtyOrdered()*1 ?>
+                        <?php endif; ?>
+                    </span>
+                </div>
+
+                <div class="subtotal">
+                    <?= $block->getItemRowTotalHtml() ?>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</li>

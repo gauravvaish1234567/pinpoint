@@ -1,0 +1,17 @@
+<script>
+    require([
+        'jquery',
+    ], function ($) {
+        $(document).ready(function ($) {
+            var hideMobile = function() {
+                if ($('.admin__field.mobile').length) {
+                    $('.admin__field.mobile').addClass('hidden');
+                } else {
+                    setTimeout(hideMobile, 1000);
+                }
+            };
+
+            setTimeout(hideMobile, 1000);
+        });
+    });
+</script>

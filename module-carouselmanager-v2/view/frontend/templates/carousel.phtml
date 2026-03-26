@@ -1,0 +1,80 @@
+<?php
+/** @var $block \Pinpoint\CarouselManager\Block\Carousel */
+$carousel = $block->getCarousel(); ?>
+
+<?php if ($carousel->getCssStyles()): ?>
+    <style>
+        <?= $carousel->getCssStyles(); ?>
+    </style>
+<?php endif; ?>
+
+<div class="slick slick-slider" data-mage-init='{"pinpointcarousel": <?= /* @escapeNotVerified */ $block->getCarouselConfig(); ?>}'>
+<?php foreach ($carousel->getSlides() as $slide): ?>
+    <?php $layout = $slide->getLayout(); //ToDo: Do something with the layout type ?>
+    <?php $imageUrl = $block->getImageUrl($slide->getBackgroundImage()); ?>
+    <?php $mobileImageUrl = $block->getImageUrl($slide->getMobileBackgroundImage()); ?>
+    <?php $backgroundColour = $slide->getBackgroundColour(); ?>
+    <?php $marginsAndPadding = json_decode($slide->getMarginsAndPadding()); ?>
+    <?php $mobileMarginsAndPadding = json_decode($slide->getMobileMarginsAndPadding()); ?>
+
+    <?php //ToDo: Do something with the margins and paddings arrays ?>
+
+    <div style="display: block; width: 100%;" class="item">
+        <div style="color: <?= $block->getColourCode($slide->getTitleColour()); ?>">
+
+            <?php $headerStyle = $slide->getHeaderStyle(); ?>
+            <?php if($slide->getTitle()): ?>
+                <div class="desktop">
+                    <label for="title"><?= __('Title:');?></label>
+                    <span id="title" style="font-style: <?= $slide->getTextStyle() ?>"><?= $slide->getTitle() ?></span>
+                </div>
+            <?php endif; ?>
+
+            <?php if($slide->getMobileTitle()): ?>
+                <div class="mobile">
+                    <label for="mobile-title"><?= __('Mobile Title:');?></label>
+                    <span id="mobile-title"style="font-style: <?= $slide->getBodyStyle() ?>"><?= $slide->getMobileTitle() ?></span>
+                </div>
+            <?php endif ?>
+
+        </div>
+        <div style="color: <?= $block->getColourCode($slide->getBodyColour()); ?>">
+            <?= __('Description:');?> <?= $slide->getBody() ?>
+        </div>
+        <?php if ($imageUrl): ?>
+            <picture>
+                <source srcset="<?= $mobileImageUrl ?>" media="(max-width: 768px)">
+                <source srcset="<?= $imageUrl ?>">
+                <img srcset="<?= $imageUrl ?>" alt="<?= $slide->getTitle(); ?>">
+            </picture>
+        <?php elseif($backgroundColour) : ?>
+            <?php //ToDo: Do something with the background color ?>
+            <?= $backgroundColour; ?>
+        <?php elseif($slide->getVideoId()) : ?>
+            <div class="video vimeo" style="padding:43.26% 0 0 0;position:relative;" data-video-start="4">
+                <iframe class="embed-player slide-media" src="https://player.vimeo.com/video/<?=$slide->getVideoId()?>?api=1&byline=0&portrait=0&title=0&background=1&mute=1&loop=1&autoplay=0&id=<?=$slide->getVideoId()?>"
+                        style="position:absolute;top:0;left:0;width:100%;height:100%;" frameborder="0" allow="autoplay; fullscreen" webkitallowfullscreen mozallowfullscreen allowfullscreen></iframe>
+            </div>
+        <?php endif; ?>
+
+        <?php foreach($slide->getCtas() as $cta): ?>
+            <?php $callToActionLabel= $cta->getText(); ?>
+            <?php $callToActionLink = $cta->getLink(); ?>
+            <?php $callToActionBoxBackground = $cta->getButtonBackgroundColour(); ?>
+            <?php $callToActionLabelColor = $cta->getButtonBorderColour(); ?>
+            <?php $buttonType = $cta->getButtonType(); ?>
+            <?php //ToDo: Do something with the button type ?>
+
+            <?php if ($callToActionLabel && $callToActionLink): ?>
+                <div class="carousel-box" <?php  echo (!is_null($callToActionBoxBackground)? 'style="background-color: '.$callToActionBoxBackground.';"' : ''); ?> >
+                    <a href="<?= $callToActionLink ?>" target="<?= $cta->getTarget(); ?>"
+                        <?php if ($slide->getEventCategory() && $slide->getEventAction()): ?>
+                            onclick="if ('ga' in window) { ga.getAll()[0].send('event', '<?= $slide->getEventCategory() ?>', '<?= $slide->getEventAction() ?>', '<?= $slide->getTitle() ?>'); }"
+                        <?php endif; ?>
+                    ><?= $callToActionLabel ?></a>
+                </div>
+            <?php endif; ?>
+        <?php endforeach; ?>
+    </div>
+<?php endforeach; ?>
+</div>

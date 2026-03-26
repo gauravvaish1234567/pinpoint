@@ -1,0 +1,286 @@
+//sidebar payment
+.shipping-information {
+  > div {
+    border-top: 1px solid $border;
+    padding: 16px 24px 24px;
+    color: #464f5a;
+    position: relative;
+
+    a {
+      color: #464f5a;
+    }
+  }
+
+  &-title {
+    font-weight: 600;
+    margin: 0 0 7px;
+  }
+
+  &-content {
+    @include fontSize(14px);
+    line-height: 22px;
+  }
+
+  .action {
+    position: absolute;
+    right: 24px;
+    top: 40px;
+    border: 0;
+    padding: 0;
+    background: none;
+    color: $primary;
+  }
+}
+
+//
+
+.payment-method {
+  &._show {
+    .payment-method-content {
+      display: block;
+    }
+  }
+
+  &-content {
+    display: none;
+    padding: 24px 16px;
+  }
+}
+
+//left col
+.payment-methods {
+  .payment-method {
+    border: 1px solid $border;
+    margin: -1px 0 0;
+
+    .payment-method-title {
+      >input[type="radio"] {
+        display: none;
+      }
+    }
+
+    &._active {
+      .payment-method-content {
+        display: block;
+      }
+
+      .payment-method-title label {
+        background-color: #F9FAFB;
+      }
+    }
+
+    input {
+      &:checked {
+        & + label::after {
+          opacity: 1;
+        }
+      }
+    }
+
+    .payment-method-title label {
+      @include fontSize(14px);
+      padding: 9px 16px 9px 45px;
+      display: block;
+      cursor: pointer;
+      transition: .4s ease opacity;
+      background-color: $white;
+      position: relative;
+
+      &::before {
+        content: "";
+        height: 18px;
+        width: 18px;
+        background: #fff;
+        display: block;
+        position: absolute;
+        left: 16px;
+        top: 50%;
+        margin-top: -9px;
+        border: 1px solid $border;
+        border-radius: 100%;
+      }
+
+      &::after {
+        content: "";
+        width: 10px;
+        height: 10px;
+        display: block;
+        position: absolute;
+        top: 50%;
+        left: 26px;
+        margin: 1px 0 0;
+        background: $headingText;
+        border-radius: 100%;
+        transform: translate(-50%, -50%);
+        transition: .4s ease opacity;
+        opacity: 0;
+      }
+    }
+  }
+}
+
+// Braintree fields
+.braintree {
+  .hosted-error {
+    display: none;
+  }
+
+  .braintree-hosted-fields-invalid + .hosted-error,
+  .braintree-hosted-fields-invalid + .hosted-control + .hosted-error {
+    display: block;
+  }
+
+  div.field {
+    margin: 0 0 16px;
+
+    &.type {
+      display: none;
+    }
+
+    .label {
+      @include fontSize(14px);
+      margin: 0 0 8px;
+      display: block;
+    }
+  }
+
+  .hosted-date-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+
+    .hosted-date {
+      width: 49%;
+    }
+  }
+
+}
+
+// Place order button
+.action.checkout {
+  @include fontSize(14px);
+  border: 0;
+  background: $primary;
+  color: $white;
+  width: 100%;
+  height: 56px;
+  border-radius: 4px;
+}
+
+// Same billing address section
+.checkout-billing-address {
+  border: 0;
+  padding: 0;
+  @include breakpoint($desktop) {
+    border: 1px solid $border;
+    padding: 32px;
+  }
+  .billing-address-same-as-shipping-block {
+    > input[type="checkbox"] {
+      display: none;
+    }
+    input {
+      &:checked + label::before {
+        background: none;
+      }
+    }
+
+    label {
+      @include fontSize(14px);
+      position: relative;
+      display: block;
+      border: 1px solid $border;
+      border-radius: 4px;
+      padding: 9px 16px 9px 50px;
+      cursor: pointer;
+      font-weight: 400;
+
+      &::before {
+        content: "";
+        display: block;
+        width: 20px;
+        height: 20px;
+        border-radius: 4px;
+        border: 1px solid $border;
+        position: absolute;
+        top: 9px;
+        left: 17px;
+        background: url("../images/icons/tick.svg") no-repeat center;
+        background-size: 14px;
+      }
+    }
+  }
+
+  .billing-address-form {
+    margin: 20px 0 10px;
+
+    .fieldset > .field {
+      margin: 8px 0;
+    }
+  }
+}
+
+.form.payments {
+  > .fieldset {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .opc-payment {
+    order: 2;
+    .payment-group {
+      margin-bottom: 32px;
+      .payment-method-title {
+        label {
+          display: flex;
+          align-items: center;
+          img {
+            margin-right: 6px;
+          }
+        }
+      }
+    }
+  }
+
+  .discount-code {
+    order: 3;
+  }
+}
+
+#braintree_paypal + .label {
+  background-image: url("../images/icons/paypal.svg");
+  background-size: 35px;
+  background-repeat: no-repeat;
+  background-position: center right 16px;
+
+  .payment-icon {
+    display: none;
+  }
+}
+
+.payment-method-braintree {
+  .payment-method-title .label {
+    background-image: url("../images/icons/credit-cards.png");
+    background-size: 112px;
+    background-repeat: no-repeat;
+    background-position: center right 16px;
+  }
+  .braintree-credit-card-types {
+    display: flex;
+    padding-left: 0;
+    margin-top: 6px;
+    list-style: none;
+    .item {
+      margin-right: 12px;
+    }
+  }
+}
+
+.payment-method-billing-address {
+  .actions-toolbar {
+    .action-update {
+      background: $primary;
+      color: #fff;
+    }
+  }
+}

@@ -1,0 +1,100 @@
+<?xml version="1.0" ?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+	<preference for="Pinpoint\CarouselManager\Api\CarouselRepositoryInterface" type="Pinpoint\CarouselManager\Model\CarouselRepository"/>
+	<preference for="Pinpoint\CarouselManager\Api\Data\CarouselInterface" type="Pinpoint\CarouselManager\Model\Data\Carousel"/>
+	<preference for="Pinpoint\CarouselManager\Api\Data\CarouselSearchResultsInterface" type="Magento\Framework\Api\SearchResults"/>
+	<virtualType name="Pinpoint\CarouselManager\Model\ResourceModel\Carousel\Grid\Collection" type="Magento\Framework\View\Element\UiComponent\DataProvider\SearchResult">
+		<arguments>
+			<argument name="mainTable" xsi:type="string">pinpoint_carouselmanager_carousel</argument>
+			<argument name="resourceModel" xsi:type="string">Pinpoint\CarouselManager\Model\ResourceModel\Carousel\Collection</argument>
+		</arguments>
+	</virtualType>
+	<type name="Magento\Framework\View\Element\UiComponent\DataProvider\CollectionFactory">
+		<arguments>
+			<argument name="collections" xsi:type="array">
+				<item name="pinpoint_carouselmanager_carousel_listing_data_source" xsi:type="string">Pinpoint\CarouselManager\Model\ResourceModel\Carousel\Grid\Collection</item>
+			</argument>
+		</arguments>
+	</type>
+	<preference for="Pinpoint\CarouselManager\Api\SlideRepositoryInterface" type="Pinpoint\CarouselManager\Model\SlideRepository"/>
+	<preference for="Pinpoint\CarouselManager\Api\Data\SlideInterface" type="Pinpoint\CarouselManager\Model\Data\Slide"/>
+	<preference for="Pinpoint\CarouselManager\Api\Data\SlideSearchResultsInterface" type="Magento\Framework\Api\SearchResults"/>
+
+	<type name="Pinpoint\CarouselManager\Model\Carousel\DataProvider">
+		<arguments>
+			<argument name="configFactory" xsi:type="object">uiComponentConfigFactory</argument>
+		</arguments>
+	</type>
+
+	<type name="Pinpoint\CarouselManager\Controller\Adminhtml\Carousel\Save">
+		<arguments>
+			<argument name="imageUploader" xsi:type="object">Pinpoint\CarouselManager\Mode\UploadImage</argument>
+		</arguments>
+	</type>
+
+	<type name="Pinpoint\CarouselManager\Controller\Adminhtml\Slide\Upload">
+		<arguments>
+			<argument name="imageUploader" xsi:type="object">Pinpoint\CarouselManager\Mode\UploadImage</argument>
+		</arguments>
+	</type>
+
+	<virtualType name="Pinpoint\CarouselManager\Mode\UploadImage" type="Magento\Catalog\Model\ImageUploader">
+		<arguments>
+			<argument name="baseTmpPath" xsi:type="string">content/tmp/carousel/</argument>
+			<argument name="basePath" xsi:type="string">content/carousel/</argument>
+			<argument name="allowedExtensions" xsi:type="array">
+				<item name="jpg" xsi:type="string">jpg</item>
+				<item name="jpeg" xsi:type="string">jpeg</item>
+				<item name="gif" xsi:type="string">gif</item>
+				<item name="png" xsi:type="string">png</item>
+				<item name="svg" xsi:type="string">svg</item>
+			</argument>
+		</arguments>
+	</virtualType>
+
+	<virtualType name="LayoutSourceSlide" type="Pinpoint\CarouselManager\Model\Source\VisualSelect">
+		<arguments>
+			<argument name="optionsSize" xsi:type="string">large</argument>
+			<argument name="optionsData" xsi:type="array">
+				<item name="10" xsi:type="array">
+					<item name="value" xsi:type="string">poster</item>
+					<item name="title" xsi:type="string" translate="true">Poster</item>
+					<item name="icon" xsi:type="string">Magento_PageBuilder/css/images/content-type/slide/appearance/poster.svg</item>
+				</item>
+				<item name="20" xsi:type="array">
+					<item name="value" xsi:type="string">collage-left</item>
+					<item name="title" xsi:type="string" translate="true">Collage Left</item>
+					<item name="icon" xsi:type="string">Magento_PageBuilder/css/images/content-type/slide/appearance/collage-left.svg</item>
+				</item>
+				<item name="30" xsi:type="array">
+					<item name="value" xsi:type="string">collage-centered</item>
+					<item name="title" xsi:type="string" translate="true">Collage Center</item>
+					<item name="icon" xsi:type="string">Magento_PageBuilder/css/images/content-type/slide/appearance/collage-center.svg</item>
+				</item>
+				<item name="40" xsi:type="array">
+					<item name="value" xsi:type="string">collage-right</item>
+					<item name="title" xsi:type="string" translate="true">Collage Right</item>
+					<item name="icon" xsi:type="string">Magento_PageBuilder/css/images/content-type/slide/appearance/collage-right.svg</item>
+				</item>
+				<item name="50" xsi:type="array">
+					<item name="value" xsi:type="string">collage-right-r</item>
+					<item name="title" xsi:type="string" translate="true">Collage Further Right</item>
+					<item name="icon" xsi:type="string">Magento_PageBuilder/css/images/content-type/slide/appearance/collage-right.svg</item>
+				</item>
+				<item name="60" xsi:type="array">
+					<item name="value" xsi:type="string">collage-right-ri</item>
+					<item name="title" xsi:type="string" translate="true">Collage FurtherF Right</item>
+					<item name="icon" xsi:type="string">Magento_PageBuilder/css/images/content-type/slide/appearance/collage-right.svg</item>
+				</item>
+			</argument>
+		</arguments>
+	</virtualType>
+
+    <type name="Magento\PageBuilder\Model\Stage\RendererPool">
+        <arguments>
+            <argument name="renderers" xsi:type="array">
+                <item name="carousel" xsi:type="object">Pinpoint\CarouselManager\Model\Stage\Renderer\CarouselBlock</item>
+            </argument>
+        </arguments>
+    </type>
+</config>

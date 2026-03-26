@@ -1,0 +1,141 @@
+//
+// Generic Form styles
+//
+
+.field {
+  position: relative;
+  margin-bottom: 8px;
+
+  label {
+    @include fontSize(14px);
+    color: $headingText;
+    font-weight: 600;
+    letter-spacing: 0;
+    line-height: 22px;
+    cursor: pointer;
+  }
+
+  &.required {
+    label:not(.label)::after {
+      content: "*";
+    }
+  }
+}
+
+textarea,
+input,
+select {
+  @include fontSize(16px);
+  box-sizing: border-box;
+  width: 100%;
+  border: 1px solid $fieldBorder;
+  border-radius: 4px;
+  background-color: $white;
+  line-height: 22px;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+}
+
+// margin effects other inputs can this be more specific ?
+textarea,
+input:not([type=checkbox]):not([type=radio]),
+select {
+  box-shadow: inset 0 1px 3px 0 rgba(33, 43, 54, .1);
+  padding: 9px 16px;
+
+  &:focus,
+  &.selected {
+    box-shadow: 0 0 0 3px $accent;
+    border: 1px solid $fieldSelected;
+    border-radius: 4px;
+    outline: none;
+  }
+
+  &.mage-error {
+    box-shadow: 0 0 0 3px $fieldErrorShadow;
+    border: 1px solid $error;
+    border-radius: 4px;
+    outline: none;
+  }
+}
+
+div.mage-error {
+  @include fontSize(12px);
+  margin-top: 8px;
+  text-align: right;
+  color: $error;
+  letter-spacing: 0;
+  line-height: 20px;
+}
+
+input[type="radio"] {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border-bottom-width: 1px;
+  outline: none;
+  margin-right: 8px;
+
+  &:checked {
+    border-width: 4px;
+    border-color: $white;
+    background: $black;
+
+    + .label::before {
+      content: "";
+      position: absolute;
+      left: -1px;
+      top: -1px;
+      height: 20px;
+      width: 20px;
+      border: 1px solid $fieldBorder;
+      border-radius: 50%;
+    }
+  }
+}
+
+input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  outline: none;
+  border-radius: 4px;
+  margin-right: 8px;
+
+  &:checked {
+    background: url("../images/icons/icon-check.svg") 50% 50% no-repeat;
+    background-size: 11px;
+  }
+}
+
+
+input[type="radio"],
+input[type="checkbox"] {
+  & + .label {
+    @include fontSize(14px);
+    display: inline-block;
+    text-transform: none;
+    margin-bottom: 0;
+    vertical-align: top;
+    line-height: 22px;
+    font-weight: 300;
+  }
+}
+
+textarea,
+input {
+  color: $text;
+}
+
+select {
+  color: #929EAA;
+}
+
+input,
+select {
+  height: 40px;
+}
+
+textarea {
+  height: 80px;
+}

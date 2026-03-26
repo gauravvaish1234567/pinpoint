@@ -1,0 +1,38 @@
+<?php
+/**
+ * Copyright © Magento, Inc. All rights reserved.
+ * See COPYING.txt for license details.
+ */
+
+// @codingStandardsIgnoreFile
+
+/** @var \Magento\Sales\Block\Order\Items $block */
+?>
+
+<ol class="minicart-items order-summary-table" id="my-orders-table">
+    <?php $items = $block->getItems(); ?>
+    <?php $giftMessage = ''?>
+
+    <?php foreach ($items as $item): ?>
+        <?php if ($item->getParentItem()) continue; ?>
+        <?= $block->getItemHtml($item) ?>
+    <?php endforeach; ?>
+    
+    <li class="order-summary-table__data-table">
+        <table class="data table table-totals">
+            <tbody>
+                <?= $block->getChildHtml('order_totals') ?>
+            </tbody>
+        </table>
+    </li>
+</ol>
+
+<?php if ($giftMessage): ?>
+    <script type="text/x-magento-init">
+    {
+        "a.action.show, a.action.close": {
+            "giftMessage": {}
+        }
+    }
+</script>
+<?php endif; ?>

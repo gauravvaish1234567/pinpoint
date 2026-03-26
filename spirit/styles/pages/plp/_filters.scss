@@ -1,0 +1,202 @@
+.block.filter {
+
+  .filter-title,
+  .filter-subtitle {
+    @extend %visually-hidden;
+  }
+
+  .filter-options {
+    display: flex;
+    flex-flow: column nowrap;
+  }
+
+  .filter-options-title {
+    @include fontSize(14px);
+    line-height: 22px;
+    font-weight: 600;
+    color: $text;
+    padding: 17px 24px;
+    box-shadow: 0 -1px 0 0 $border;
+    position: relative;
+
+    @include breakpoint($desktop) {
+      padding: 13px 8px;
+    }
+
+    &:hover {
+      cursor: pointer;
+      background-color: $blockBg;
+    }
+
+    &::after {
+      @include icon-svg-reset;
+      background: url("../images/icons/plus.svg") 50% 50% no-repeat;
+      background-size: 14px;
+      position: absolute;
+      right: 24px;
+      top: 16px;
+      z-index: 1;
+
+      @include breakpoint($desktop) {
+        right: 8px;
+        top: 12px;
+      }
+    }
+
+    &.filter-open::after {
+      background: url("../images/icons/minus.svg") 50% 50% no-repeat;
+      background-size: 14px;
+    }
+
+    &.filter-open:hover {
+      background-color: $white;
+    }
+  }
+
+  .filter-options-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 600ms;
+
+    &.filter-open {
+      max-height: 1000px; // arbitrary large number to trigger the animation
+
+      @include breakpoint($desktop) {
+        margin-top: 3px;
+      }
+    }
+  }
+
+  .items {
+    padding: 0 24px 24px;
+    list-style: none outside;
+
+    @include breakpoint($desktop) {
+      padding: 0 8px 17px;
+    }
+
+  }
+
+  .item {
+    margin-bottom: 4px;
+
+    a {
+      display: block;
+      padding: 8px 14px;
+      border: 1px solid $border;
+      border-radius: 4px;
+
+      &:hover {
+        color: $text;
+        text-decoration: none;
+        border-color: $primary;
+      }
+    }
+  }
+
+  .swatch-attribute-options {
+    display: flex;
+    flex-flow: row wrap;
+    padding: 0 24px 24px;
+
+    @include breakpoint($desktop) {
+      padding: 0 8px 17px;
+    }
+
+    .swatch-option-link-layered {
+      margin-right: 8px;
+
+      &:hover {
+        cursor: pointer;
+        text-decoration: none;
+      }
+    }
+
+    .swatch-option.text {
+      padding: 4px 8px;
+    }
+  }
+
+  .swatch-layered.color {
+
+    .swatch-option-link-layered {
+      border: 1px solid $fieldBorder;
+      border-radius: 50%;
+
+      &:hover {
+        border-color: $text;
+      }
+    }
+  }
+
+  .filter-current {
+    padding: 8px 24px 4px;
+    color: $text;
+
+    @include breakpoint($desktop) {
+      padding: 16px 8px 32px;
+    }
+
+    .filter-current-subtitle {
+      display: none;
+
+      @include breakpoint($desktop) {
+        @include fontSize(14px);
+        line-height: 22px;
+        font-weight: 600;
+        margin-bottom: 16px;
+        display: block;
+      }
+    }
+
+    .items {
+      padding: 0;
+    }
+
+    .item {
+      border: 1px solid $border;
+      padding: 8px 14px 8px 8px;
+      border-radius: 4px;
+      background-color: $blockBg;
+      display: inline-block;
+
+      @include breakpoint($desktop) {
+        display: block;
+      }
+
+      span {
+        display: inline-block;
+      }
+
+      a {
+        display: inline-block;
+        border: 0;
+        background: transparent url("../images/icons/icon-close-dark.svg") 50% 50% no-repeat;
+        background-size: 12px;
+        width: 22px;
+        height: 22px;
+        padding: 0;
+        border-radius: 0;
+        margin-right: 8px;
+        vertical-align: bottom;
+
+        span {
+          @extend %visually-hidden;
+        }
+      }
+    }
+
+    .filter-label {
+      font-weight: 600;
+      margin-right: 8px;
+
+      &::after {
+        content: ":";
+      }
+    }
+  }
+
+  .filter-clear {
+    display: none; // not on design - need to check that this was deliberate and not an omission
+  }
+}

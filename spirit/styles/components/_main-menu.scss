@@ -1,0 +1,446 @@
+.main-menu {
+  font-family: sans-serif;
+  background-color: #fff;
+  width: 100%;
+  position: absolute;
+  top: 82px; // height of header
+  left: -100%;
+  // transform: translateX(0);
+  transform: translate3d(0, 0, 0);
+  transition: 600ms transform ease;
+
+  @include breakpoint($desktop) {
+    position: relative;
+    top: 0;
+    left: 0;
+    transform: none;
+    width: 100%;
+    flex-basis: span(16);
+    background-color: $background-light;
+    transition: height 600ms ease;
+    margin-bottom: 48px;
+  }
+
+  @at-root .show-nav & {
+    // transform: translateX(100%);
+    transform: translate3d(100%, 0, 0);
+    overflow-x: hidden;
+    overflow-y: auto;
+    z-index: 1100; // taken from what was needed on NL where Amasty Label bumped everything up... might not need to be this high on some projects
+  }
+
+  &.desktop-mainmenu-visible {
+    height: 48px;
+    overflow: visible;
+  }
+
+  &.desktop-mainmenu-hidden {
+    height: 0 !important; // sass-lint:disable-line no-important
+    overflow: hidden;
+  }
+
+  &__list {
+    padding: 0;
+    margin: 0;
+    list-style: none outside;
+
+    @include breakpoint($desktop) {
+      margin: 0;
+      padding: 0 span(3, wide);
+      color: $headingText;
+      display: flex;
+      flex-flow: row nowrap;
+      // justify-content: space-between;
+    }
+  }
+
+  li {
+
+    @include breakpoint(max-width 1199px) {
+      box-shadow: inset 0 -1px 0 0 $border;
+      flex-basis: 100%;
+    }
+
+    @include breakpoint($desktop) {
+      flex-grow: 1;
+      text-align: center;
+    }
+
+    a {
+      font-size: 16px;
+      line-height: 24px;
+      color: $headingText;
+      padding: 16px 24px;
+      display: block;
+      font-weight: 600;
+      position: relative;
+      outline: none;
+
+      @include breakpoint($desktop) {
+        font-size: 14px;
+        line-height: 48px;
+        display: block;
+        padding: 0;
+
+        &:visited,
+        &:focus,
+        &:hover,
+        &:active {
+          color: $headingText;
+          text-decoration: none;
+        }
+      }
+
+      span {
+
+        @include breakpoint($desktop) {
+          display: inline-block;
+          height: 48px;
+        }
+      }
+    }
+
+    .main-menu__icon {
+      display: block;
+      position: absolute;
+      right: 20px;
+      top: 14px;
+      height: 24px;
+      width: 24px;
+      background: url("../images/icons/icon-chevron-right.svg") 50% 50% no-repeat;
+      background-size: 24px;
+
+      @include breakpoint($desktop) {
+        display: none;
+      }
+    }
+
+    .main-menu__icon--back {
+      display: block;
+      position: absolute;
+      left: 18px;
+      top: 16px;
+      height: 24px;
+      width: 24px;
+      background: url("../images/icons/icon-chevron-right.svg") 50% 50% no-repeat;
+      background-size: 24px;
+      transform: rotate(180deg);
+
+      @include breakpoint($desktop) {
+        display: none;
+      }
+    }
+
+    &.main-menu__inner-item--all {
+      color: #fff;
+      background-color: $background-mid;
+      box-shadow: none;
+
+      a {
+        color: #fff;
+        font-weight: 600 !important; // sass-lint:disable-line no-important
+
+        &:visited,
+        &:focus,
+        &:hover,
+        &:active {
+          color: #fff;
+        }
+      }
+    }
+  }
+
+  .main-menu__inner-link--back {
+    padding-left: 52px;
+    background-color: #fff;
+    width: 100%;
+    font-weight: 600 !important; // sass-lint:disable-line no-important
+    box-shadow: none;
+  }
+
+  &__item--parent,
+  &__inner-item--parent {
+
+    a {
+
+      @include breakpoint($desktop) {
+        color: $headingText;
+
+
+        &:visited,
+        &:focus,
+        &:hover,
+        &:active {
+          color: $headingText;
+        }
+      }
+    }
+
+    .main-menu__inner-list {
+      display: none;
+      padding: 0;
+      list-style: none outside;
+      width: 100%;
+      background-color: #fff;
+
+      @at-root .show-nav & {
+        display: block;
+      }
+    }
+
+    .main-menu__inner-list--level1 {
+
+      @include breakpoint(max-width 1199px) {
+        position: absolute;
+        top: 0;
+        right: 0;
+        min-height: 100%;
+        // transform: translateX(100%);
+        transform: translate3d(100%, 0, 0);
+        transition: transform 600ms ease;
+      }
+
+      @include breakpoint($desktop) {
+        max-width: 1200px;
+        position: absolute;
+        top: 48px;
+        left: 50vw;
+        margin-left: calc(-50% - ((1200px - 100%) / 2));
+        flex-flow: row nowrap;
+        padding: 32px 64px;
+      }
+    }
+
+    li.main-menu__inner-item--level1 {
+
+      @include breakpoint($desktop) {
+        flex-basis: span(4);
+        margin-right: gutter();
+        text-align: left;
+        flex-grow: 0;
+      }
+
+      &:first-child {
+        box-shadow: none;
+      }
+
+      &:last-child {
+
+        @include breakpoint($desktop) {
+          margin-right: 0;
+        }
+      }
+
+      a {
+
+        @include breakpoint($desktop) {
+          padding: 0;
+        }
+      }
+
+      > a {
+
+        @include breakpoint($desktop) {
+          font-size: 16px;
+          line-height: 24px;
+          font-weight: 600;
+          margin-bottom: 24px;
+        }
+
+        span {
+
+          @include breakpoint($desktop) {
+            height: 24px;
+          }
+        }
+      }
+
+      &.main-menu__inner-item--all {
+
+        @include breakpoint($desktop) {
+          display: none;
+        }
+      }
+
+      &.main-menu__inner-item--parent {
+
+        > a {
+
+          @include breakpoint($desktop) {
+            font-size: 16px;
+            line-height: 24px;
+            font-weight: 600;
+            margin-bottom: 24px;
+          }
+        }
+
+        span {
+
+          @include breakpoint($desktop) {
+            height: 24px;
+          }
+        }
+
+        .main-menu__icon {
+          top: 17px;
+          background: url("../images/icons/icon-chevron-down-dark.svg") 50% 50% no-repeat;
+          background-size: 24px;
+          transform: rotate(0deg);
+          transition: transform 300ms ease;
+
+          @include breakpoint($desktop) {
+            display: none;
+          }
+        }
+      }
+    }
+
+    .main-menu__inner-item--cms_block {
+      position: relative;
+      padding-left: 0;
+      margin: 32px 16px;
+      width: calc(50% - 32px);
+      flex-basis: calc(50% - 32px);
+
+      @include breakpoint($desktop) {
+        align-self: flex-start;
+        margin: 0;
+      }
+
+      p,
+      a {
+        // for the p tag that the WYSIWYG wraps around img tags
+        margin-bottom: 0 !important; // sass-lint:disable-line no-important
+        line-height: 0;
+        padding: 0;
+      }
+
+      & + .main-menu__inner-item {
+        border-top: 1px solid $border;
+
+        @include breakpoint($desktop) {
+          border-top: 0;
+        }
+      }
+    }
+
+    .main-menu__inner-list--level2 {
+      box-shadow: inset 0 1px 0 0 $border;
+      padding-top: 1px;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 600ms ease;
+
+      @include breakpoint($desktop) {
+        max-height: 800px;
+        box-shadow: none;
+        padding-top: 0;
+      }
+    }
+
+    .main-menu__inner-item--level2 {
+      background-color: $background-light;
+
+      @include breakpoint($desktop) {
+        background-color: $white;
+        flex-grow: 0;
+      }
+
+      &.main-menu__inner-item--all {
+        display: none;
+      }
+
+      a {
+        font-size: 14px;
+        font-weight: 400;
+
+        @include breakpoint($desktop) {
+          line-height: 22px;
+          margin-bottom: 12px !important; // sass-lint:disable-line no-important
+          text-align: left;
+        }
+
+        &:hover {
+
+          span {
+            box-shadow: inset 0 -2px 0 0 $primary;
+          }
+        }
+      }
+
+      span {
+
+        @include breakpoint($desktop) {
+          height: 22px;
+        }
+      }
+    }
+
+    // gets added to mobile menu only
+    &.show-nav {
+
+      > .main-menu__inner-list--level1 {
+        // transform: translateX(0);
+        transform: translate3d(0, 0, 0);
+        z-index: 100; // to make sure it is above the parent menu
+
+      }
+
+      &.main-menu__inner-item--level1 {
+
+        > .main-menu__inner-list--level2 {
+          max-height: 1000px;
+        }
+
+        a .main-menu__icon {
+          transform: rotate(-180deg);
+          top: 15px;
+        }
+      }
+    }
+
+    // gets added to desktop menu only
+    &.item-hovered {
+
+      .main-menu__inner-list {
+        display: block;
+      }
+
+      .main-menu__inner-list--level1 {
+        display: flex;
+      }
+
+      > a span {
+        box-shadow: inset 0 -4px 0 0 $primary !important; // sass-lint:disable-line no-important
+      }
+    }
+  }
+
+  &__screen {
+    display: none;
+    position: absolute;
+    top: 144px;
+    left: 0;
+    width: 100%;
+    height: 600px;
+    background-color: $white;
+    z-index: 12;
+  }
+}
+
+.menu-underlay {
+  background: rgba(133, 104, 104, .4);
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 11;
+}
+
+.menu-hovered .main-menu__screen {
+
+  @include breakpoint($desktop) {
+    display: block;
+  }
+}

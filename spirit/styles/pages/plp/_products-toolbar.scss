@@ -1,0 +1,109 @@
+.toolbar-products {
+  display: flex;
+  flex-flow: row nowrap;
+  justify-content: space-between;
+  align-items: center;
+  margin: 0 0 24px;
+  @include breakpoint($desktop) {
+    margin: 0 0 64px;
+  }
+
+  .modes {
+    display: none;
+    .modes-label {
+      display: none;
+    }
+    .modes-mode {
+      @include fontSize(14px);
+      border: solid 1px $border;
+      padding: 5px 10px;
+      border-radius: 4px;
+      margin: 0 5px 0 0;
+    }
+    strong {
+      font-weight: normal;
+    }
+  }
+
+  .pages {
+    order: 2;
+    display: none;
+    margin: 0 auto;
+    @include breakpoint($desktop) {
+      margin: 0;
+    }
+    .pages-label {
+      display: none;
+    }
+    ul {
+      list-style: none;
+      padding: 0;
+      margin: 0 auto;
+      @include breakpoint($desktop) {
+        margin: 0;
+      }
+      display: flex;
+      flex-direction: row;
+    }
+    li {
+      padding: 5px;
+      border: solid 1px $border;
+      border-radius: 2px;
+      margin: 0 5px 0 0;
+      min-width: 34px;
+      text-align: center;
+      &:last-child {
+        margin: 0;
+      }
+    }
+    .label {
+      display: none;
+    }
+    .current {
+      background: $primary;
+      color: $white;
+    }
+  }
+
+  .toolbar-sorter {
+    flex-basis: span(2);
+
+    @include breakpoint($desktop) {
+      flex-basis: span(4);
+      order: 3;
+    }
+
+    .sorter-label {
+      @extend %visually-hidden;
+    }
+  }
+
+  .toolbar-amount {
+    display: none;
+
+    @include breakpoint($desktop) {
+      display: block;
+      order: 1;
+    }
+  }
+
+  .toolbar-filter-toggle {
+    flex-basis: span(2);
+
+    @include breakpoint($desktop) {
+      display: none;
+    }
+  }
+}
+
+.products-grid + .toolbar-products {
+
+  .pages {
+    display: block;
+  }
+
+  .toolbar-sorter,
+  .toolbar-filter-toggle {
+    display: none;
+  }
+}

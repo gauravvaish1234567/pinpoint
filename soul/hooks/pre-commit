@@ -1,0 +1,29 @@
+#!/bin/sh
+
+# Get the root path of the repo
+GITPATH=$(git rev-parse --show-toplevel)
+
+if git diff --cached --name-only --diff-filter=ACM | grep '.scss$' >/dev/null 2>&1
+then
+  GULP_PATH=`which gulp`
+  ORIGIN=$(pwd)
+  
+  if [[ "$GULP_PATH" == "" ]] 
+  then
+    { echo "Please install gulp: npm install gulp-cli -g"; exit 1; }
+  else
+    cd "${GITPATH}"/tools && ${GULP_PATH} sasslint
+    # check the exit code to see if this was successful or not
+    LINTOUT=$(${GULP_PATH} sasslint)
+
+    # Checks if " error" is in the output from the lint
+    if grep -q " error" <<< "$LINTOUT"; then
+      exit 1
+    else
+      exit 0
+    fi
+
+    # returns user to original directory and exit 0
+    cd "${ORIGIN}"
+  fi
+fi

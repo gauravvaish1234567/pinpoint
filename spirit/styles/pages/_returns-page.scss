@@ -1,0 +1,28 @@
+.sales-guest-form {
+  .page-title {
+    margin: 32px 0;
+  }
+  .form-orders-search {
+    border: solid 1px $border;
+    padding: 32px;
+    margin-bottom: 32px;
+    .fieldset {
+      border: 0;
+      .legend {
+        span {
+          @include fontSize(24px);
+          font-weight: bolder;
+          @include breakpoint($desktop) {
+            @include fontSize(32px);
+          }
+        }
+      }
+      .field {
+        margin-bottom: 16px;
+        .label {
+          display: none;
+        }
+      }
+    }
+  }
+}

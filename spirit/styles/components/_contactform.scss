@@ -1,0 +1,37 @@
+.form.contact {
+  background: $shade;
+  padding: 32px;
+
+  fieldset {
+    margin: 0;
+    padding: 0;
+    border: 0;
+
+    .field:last-of-type {
+      margin-bottom: 0;
+    }
+  }
+
+  legend {
+    margin-bottom: 32px;
+
+    span {
+      font-size: 24px;
+      font-weight: 600;
+      line-height: 32px;
+      color: $headingText;
+      margin-bottom: 32px;
+      @include breakpoint($desktop) {
+        font-size: 32px;
+        line-height: 40px;
+      }
+    }
+  }
+
+  .field.note {
+    font-size: 14px;
+    line-height: 22px;
+    color: $headingText;
+    margin-bottom: 32px;
+  }
+}

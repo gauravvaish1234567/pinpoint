@@ -1,0 +1,80 @@
+<!--
+/**
+ * Copyright © Magento, Inc. All rights reserved.
+ * See COPYING.txt for license details.
+ */
+-->
+
+<!-- ko ifnot: isCustomerLoggedIn() -->
+    <!-- ko foreach: getRegion('before-login-form') -->
+        <!-- ko template: getTemplate() --><!-- /ko -->
+    <!-- /ko -->
+
+    <form class="form form-login checkout-section" data-role="email-with-possible-login"
+        data-bind="submit:login"
+        method="post">
+
+        <h2 class="step-title" data-bind="i18n: 'Email'"></h2>
+
+        <fieldset id="customer-email-fieldset" class="fieldset" data-bind="blockLoader: isLoading">
+            <div class="field required">
+                <label hidden class="label" for="customer-email">
+                    <span data-bind="i18n: 'Email Address'"></span>
+                </label>
+
+                <div class="control _with-tooltip">
+                    <input class="input-text"
+                        type="email"
+                        data-bind="
+                                attr: {placeholder: $t('Email Address')},
+                                textInput: email,
+                                hasFocus: emailFocused,
+                                mageInit: {'mage/trim-input':{}}"
+                        name="username"
+                        data-validate="{required:true, 'validate-email':true}"
+                        id="customer-email" />
+                </div>
+
+                <!-- ko template: 'ui/form/element/helper/tooltip' --><!-- /ko -->
+
+                <span class="note" data-bind="fadeVisible: isPasswordVisible() == false">
+                    <!-- ko i18n: 'You can create an account after checkout.'--><!-- /ko -->
+                </span>
+            </div>
+
+            <!--Hidden fields -->
+            <fieldset class="fieldset hidden-fields form-login__password" data-bind="fadeVisible: isPasswordVisible">
+                <div class="field">
+                    <label hidden class="label" for="customer-password">
+                        <span data-bind="i18n: 'Password'"></span>
+                    </label>
+
+                    <input class="input-text"
+                        data-bind="
+                            attr: {
+                                placeholder: $t('Password'),
+                            }"
+                        type="password"
+                        name="password"
+                        id="customer-password"
+                        data-validate="{required:true}" autocomplete="off"/>
+
+                    <input name="context" type="hidden" value="checkout" />
+
+                    <button type="submit" class="action login primary" data-action="checkout-method-login"><span data-bind="i18n: 'Sign In'"></span></button>
+                </div>
+
+                <span class="form-login__have-account" data-bind="i18n: 'You already have an account with us. Sign in or continue as guest.'"></span>
+
+                <!-- ko foreach: getRegion('additional-login-form-fields') -->
+                    <!-- ko template: getTemplate() --><!-- /ko -->
+                <!-- /ko -->
+
+                <a class="form-login__forgot remind" data-bind="attr: { href: forgotPasswordUrl }">
+                    <span data-bind="i18n: 'Forgot Your Password?'"></span>
+                </a>
+            </fieldset>
+            <!--Hidden fields -->
+        </fieldset>
+    </form>
+<!-- /ko -->

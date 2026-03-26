@@ -1,0 +1,64 @@
+<?xml version="1.0"?>
+<page layout="3columns"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <referenceBlock name="header.links">
+            <block class="Magento\Customer\Block\Account\Customer" name="customer" template="Magento_Customer::account/customer.phtml"/>
+        </referenceBlock>
+        <referenceBlock name="top.links">
+            <block class="Magento\Framework\View\Element\Html\Link" name="account-link" template="Magento_Customer::account/link/account-links.phtml">
+                <arguments>
+                    <argument name="path" xsi:type="string">customer/account</argument>
+                    <argument name="label" xsi:type="string" translate="true">My Account</argument>
+                </arguments>
+            </block>
+            <block class="Magento\Framework\View\Element\Html\Link" name="my-orders-link" template="Magento_Customer::account/link/account-links.phtml">
+                <arguments>
+                    <argument name="path" xsi:type="string">sales/order/history</argument>
+                    <argument name="label" xsi:type="string" translate="true">My Orders</argument>
+                </arguments>
+            </block>
+            <block class="Magento\Framework\View\Element\Html\Link" name="my-wishlist-link" template="Magento_Customer::account/link/account-links.phtml">
+                <arguments>
+                    <argument name="path" xsi:type="string">wishlist</argument>
+                    <argument name="label" xsi:type="string" translate="true">My Wish List</argument>
+                </arguments>
+            </block>
+            <block class="Magento\Framework\View\Element\Html\Link" name="address-book-link" template="Magento_Customer::account/link/account-links.phtml">
+                <arguments>
+                    <argument name="path" xsi:type="string">customer/address</argument>
+                    <argument name="label" xsi:type="string" translate="true">Address book</argument>
+                </arguments>
+            </block>
+            <block class="Magento\Framework\View\Element\Html\Link" name="account-information-link" template="Magento_Customer::account/link/account-links.phtml">
+                <arguments>
+                    <argument name="path" xsi:type="string">account/edit</argument>
+                    <argument name="label" xsi:type="string" translate="true">Account Information</argument>
+                </arguments>
+            </block>
+            <block class="Magento\Framework\View\Element\Html\Link" name="payment-methods-link" template="Magento_Customer::account/link/account-links.phtml">
+                <arguments>
+                    <argument name="path" xsi:type="string">vault/cards/listaction</argument>
+                    <argument name="label" xsi:type="string" translate="true">Stored Payment Methods</argument>
+                </arguments>
+            </block>
+            <block class="Magento\Framework\View\Element\Html\Link" name="product-reviews-link" template="Magento_Customer::account/link/account-links.phtml">
+                <arguments>
+                    <argument name="path" xsi:type="string">review/customer</argument>
+                    <argument name="label" xsi:type="string" translate="true">My Product Reviews</argument>
+                </arguments>
+            </block>
+            <block class="Magento\Framework\View\Element\Html\Link" name="newsletter-link" template="Magento_Customer::account/link/account-links.phtml">
+                <arguments>
+                    <argument name="path" xsi:type="string">newsletter/manage</argument>
+                    <argument name="label" xsi:type="string" translate="true">Newsletter Subscriptions</argument>
+                </arguments>
+            </block>
+        </referenceBlock>
+        <move element="header" destination="header.links" before="-"/>
+        <move element="register-link" destination="top.links"/>
+        <move element="top.links" destination="customer"/>
+        <referenceBlock name="wish-list-link" remove="true" />
+        <referenceBlock name="sale.reorder.sidebar" remove="true"/>
+    </body>
+</page>

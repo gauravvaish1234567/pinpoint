@@ -1,0 +1,249 @@
+.products-grid {
+  @extend %vertical-spacer-top;
+  @extend %vertical-spacer-bottom;
+
+  .items,
+  .product-items {
+    display: flex;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    padding-left: 0;
+    list-style: none outside;
+  }
+
+  .item,
+  .product-item {
+    flex-basis: span(2);
+    margin-bottom: 34px;
+    @include breakpoint($desktop) {
+      flex-basis: span(4);
+    }
+
+    &:nth-of-type(odd) {
+      margin-right: gutter();
+    }
+
+    &:nth-of-type(4n + 2) {
+      @include breakpoint($desktop) {
+        margin-right: gutter();
+      }
+    }
+  }
+
+  .product-item-info {
+    display: flex;
+    flex-flow: column nowrap;
+    height: 100%;
+  }
+
+  .product-image-container {
+    // sass-lint:disable-all
+    width: 100% !important; // to override inline style added by default Magento JS
+    // sass-lint:enable-all
+    margin-bottom: 12px;
+  }
+
+  .product-image-wrapper {
+    // sass-lint:disable-all
+    padding-bottom: 0 !important; // to override inline style added by default Magento JS
+    // sass-lint:enable-all
+  }
+
+  .product-item-details {
+    display: flex;
+    flex-flow: column nowrap;
+    flex-grow: 1;
+  }
+
+  .product-item-name {
+    @include fontSize(16px);
+    line-height: 24px;
+    font-weight: 400;
+    margin-bottom: 4px;
+
+    .product-item-link {
+      @include fontSize(16px);
+      line-height: 24px;
+    }
+  }
+
+  .product-item-sku {
+    @include fontSize(12px);
+    line-height: 20px;
+    color: $textLight;
+  }
+
+  .price-box,
+  .swatch-attribute,
+  .product-reviews-summary {
+    padding-top: 8px;
+    margin-top: 8px;
+    border-top: 1px solid $border;
+  }
+
+  .price-box {
+    @include fontSize(14px);
+    line-height: 22px;
+    font-weight: 600;
+    color: $headingText;
+    // margin-top: auto;
+    display: flex;
+    flex-flow: row nowrap;
+
+    .price-label {
+      @include fontSize(12px);
+      line-height: 20px;
+      color: $textLight;
+      text-transform: uppercase;
+      font-weight: 400;
+      margin-right: 8px;
+    }
+
+    &:not(.normal-price) .price-final_price {
+      .price-label {
+        display: none;
+      }
+    }
+
+    .price-from {
+      margin-right: 8px;
+
+      &::after {
+        content: "-";
+        margin-left: 4px;
+      }
+    }
+
+    .special-price {
+      order: 2;
+      color: $primary;
+    }
+
+    .old-price {
+      order: 1;
+      color: $text;
+      font-weight: 400;
+      text-decoration: line-through;
+      margin-right: 8px;
+    }
+  }
+
+  .product-item-inner {
+    margin-top: auto;
+    padding-top: 12px;
+  }
+
+  .product-item-actions {
+    display: flex;
+    flex-flow: row wrap;
+
+    .super-attribute-select {
+      display: none;
+    }
+
+    .action.tocart.primary {
+      @include breakpoint($desktop) {
+        @include fontSize(14px);
+      }
+      @include fontSize(12px);
+    }
+
+    .actions-primary {
+      flex-grow: 1;
+
+      button {
+        width: 100%;
+      }
+
+    }
+
+    .actions-secondary {
+      display: flex;
+      flex-direction: row;
+      justify-content: space-between;
+      height: 40px;
+      margin-left: 8px;
+
+      .towishlist {
+        padding: 9px 0 9px  0;
+      }
+    }
+
+    .towishlist {
+      display: block;
+      border: 1px solid $fieldBorder;
+      border-radius: 4px;
+      box-shadow: 0 1px 2px 0 rgba(33, 43, 54, .1);
+      width: 100%;
+      height: 100%;
+
+      span {
+        @extend %visually-hidden;
+      }
+
+      &::after {
+        @include icon-svg-reset;
+        position: relative;
+        top: -10px;
+        width: 40px;
+        height: 40px;
+        background: url("../images/icons/icon-wishlist.svg") 50% 50% no-repeat;
+        background-size: 20px;
+      }
+    }
+
+    .tocompare {
+      border: solid 1px $fieldBorder;
+      box-shadow: 0 1px 2px 0 rgba(33, 43, 54, .1);
+      margin-top: 8px;
+      text-align: center;
+    }
+  }
+
+  .product-reviews-summary {
+
+    .rating-summary {
+
+      .label {
+        @extend %visually-hidden;
+      }
+    }
+
+    .reviews-actions {
+      display: none;
+    }
+
+    .rating-result {
+      background-color: $border;
+      height: 20px;
+      width: 100px;
+      position: relative;
+
+      &::before {
+        content: "";
+        width: 100px;
+        height: 20px;
+        display: block;
+        position: absolute;
+        top: 0;
+        left: 0;
+        background: url("../images/icons/star-stencil2.svg") 50% 50% no-repeat;
+        background-size: contain;
+        z-index: 10;
+      }
+
+      span {
+        background-color: $primary;
+        height: 20px;
+        display: block;
+        position: relative;
+        top: 0;
+        left: 0;
+
+        span {
+          @extend %visually-hidden;
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,81 @@
+.newsletter {
+  $this: &;
+  padding: 48px 20px;
+  background: $shade;
+  @include breakpoint($desktop) {
+    display: flex;
+    align-items: center;
+  }
+
+  &__content {
+    margin: 0 0 24px;
+    @include breakpoint($desktop) {
+      width: span(8);
+      margin: 0 gutter() 0 0;
+    }
+  }
+
+  &__heading {
+    @include fontSize(24px);
+    margin: 0 0 16px;
+    color: $headingText;
+    @include breakpoint($desktop) {
+      @include fontSize(32px);
+    }
+  }
+
+  &__sub-heading {
+    @include fontSize(16px);
+    margin: 0;
+    color: $textLight;
+  }
+
+  &__label {
+    flex-grow: 3;
+
+    &-text {
+      display: none;
+    }
+  }
+
+  &__form {
+    display: flex;
+    @include breakpoint($desktop) {
+      width: span(8);
+    }
+  }
+
+  &__input {
+    @include fontSize(14px);
+    height: 100%;
+    width: 100%;
+    margin: 0;
+    border: 1px solid $border;
+  }
+
+  &__button {
+    margin: 0 0 0 8px;
+    min-height: 56px;
+    flex-grow: 1;
+    width: auto;
+    @include breakpoint($desktop) {
+      min-height: 65px;
+    }
+  }
+
+  // Column Variation
+  &--column {
+    display: block;
+    padding: 48px 20px;
+    background: $shade;
+
+    #{$this}__content {
+      margin: 0 0 24px;
+      width: 100%;
+    }
+
+    #{$this}__form {
+      width: 100%;
+    }
+  }
+}

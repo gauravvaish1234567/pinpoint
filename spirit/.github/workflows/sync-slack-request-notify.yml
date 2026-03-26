@@ -1,0 +1,124 @@
+on:
+  pull_request:
+    branches:
+      - develop
+      - staging
+      - 'feature/**'
+    types: [labeled]
+
+name: Slack Notify for Review
+
+jobs:
+  build:
+    name: Run
+    runs-on: ubuntu-latest
+    steps:
+    - name: Jira Login
+      uses: atlassian/gajira-login@v2.0.0
+      env:
+        JIRA_BASE_URL: ${{ secrets.JIRA_BASE_URL }}
+        JIRA_USER_EMAIL: ${{ secrets.JIRA_USER_EMAIL }}
+        JIRA_API_TOKEN: ${{ secrets.JIRA_API_TOKEN }}
+    - name: Jira Find issue key
+      uses: team-seenit/gajira-find-issue-key@master
+      id: jirafind
+      with:
+        from: pr
+    - name: Notify Backend Channel
+      if: ${{ github.event.pull_request.labels[0] != null && contains(github.event.pull_request.labels.*.name, 'be-team-review') }}
+      id: slack_be_notify
+      uses: slackapi/slack-github-action@v1.18.0
+      with:
+        channel-id: 'C035T0EP796'
+        payload: |
+          {
+          	"blocks": [
+          		{
+          			"type": "section",
+          			"text": {
+          				"type": "plain_text",
+          				"emoji": true,
+          				"text": "A new Pull Request has been request:"
+          			}
+          		},
+          		{
+          			"type": "divider"
+          		},
+          		{
+          			"type": "section",
+          			"text": {
+          				"type": "mrkdwn",
+          				"text": "*<${{ github.event.pull_request.html_url }}|${{ github.event.pull_request.title }} - #${{ github.event.pull_request.number }}>*\n*Author:* ${{ github.event.pull_request.user.login }}\n*Repository:* <${{ github.event.pull_request.base.repo.html_url }}|${{ github.event.pull_request.base.repo.full_name }}>\n*Status:* `${{ github.event.pull_request.state }}`\n*Branch:* `${{ github.head_ref }} => ${{ github.base_ref }}`\n*JIRA Ticket:* <https://pinpointdesigns.atlassian.net/browse/${{ steps.jirafind.outputs.issue }}|${{ steps.jirafind.outputs.issue }}>"
+          			},
+          			"accessory": {
+          				"type": "image",
+          				"image_url": "https://github.githubassets.com/images/modules/logos_page/GitHub-Mark.png",
+          				"alt_text": "GitHub"
+          			}
+          		},
+          		{
+          			"type": "context",
+          			"elements": [
+          				{
+          					"type": "mrkdwn",
+          					"text": "*Created at: ${{ github.event.pull_request.created_at }}*"
+          				}
+          			]
+          		},
+          		{
+          			"type": "divider"
+          		}
+          	]
+          }
+      env:
+        SLACK_WEBHOOK_URL: ${{ secrets.SLACK_BE_NOTIFY_WEBHOOK_URL }}
+        SLACK_WEBHOOK_TYPE: INCOMING_WEBHOOK
+    - name: Notify Frontend Channel
+      if: ${{ github.event.pull_request.labels[0] != null && contains(github.event.pull_request.labels.*.name, 'fe-team-review') }}
+      id: slack_fe_notify
+      uses: slackapi/slack-github-action@v1.18.0
+      with:
+        channel-id: 'C03537PA598'
+        payload: |
+          {
+          	"blocks": [
+          		{
+          			"type": "section",
+          			"text": {
+          				"type": "plain_text",
+          				"emoji": true,
+          				"text": "A new Pull Request has been request:"
+          			}
+          		},
+          		{
+          			"type": "divider"
+          		},
+          		{
+          			"type": "section",
+          			"text": {
+          				"type": "mrkdwn",
+          				"text": "*<${{ github.event.pull_request.html_url }}|${{ github.event.pull_request.title }} - #${{ github.event.pull_request.number }}>*\n*Author:* ${{ github.event.pull_request.user.login }}\n*Repository:* <${{ github.event.pull_request.base.repo.html_url }}|${{ github.event.pull_request.base.repo.full_name }}>\n*Status:* `${{ github.event.pull_request.state }}`\n*Branch:* `${{ github.head_ref }} => ${{ github.base_ref }}`\n*JIRA Ticket:* <https://pinpointdesigns.atlassian.net/browse/${{ steps.jirafind.outputs.issue }}|${{ steps.jirafind.outputs.issue }}>"
+          			},
+          			"accessory": {
+          				"type": "image",
+          				"image_url": "https://github.githubassets.com/images/modules/logos_page/GitHub-Mark.png",
+          				"alt_text": "GitHub"
+          			}
+          		},
+          		{
+          			"type": "context",
+          			"elements": [
+          				{
+          					"type": "mrkdwn",
+          					"text": "*Created at: ${{ github.event.pull_request.created_at }}*"
+          				}
+          			]
+          		},
+          		{
+          			"type": "divider"
+          		}
+          	]
+          }
+      env:
+        SLACK_WEBHOOK_URL: ${{ secrets.SLACK_FE_NOTIFY_WEBHOOK_URL }}
+        SLACK_WEBHOOK_TYPE: INCOMING_WEBHOOK

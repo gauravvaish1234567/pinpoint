@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <head>
+        <css src="Pinpoint_CheckoutSuccess::css/custom.css"/>
+    </head>
+<body>
+    <referenceBlock name="checkout.success" remove="true"/>
+    <referenceBlock name="page.main.title" remove="true"/>
+    <move element="checkout.registration" destination="content" />
+
+    <referenceContainer name="content">
+        <block class="Pinpoint\CheckoutSuccess\Block\Onepage\Success"
+               name="success"
+               template="Pinpoint_CheckoutSuccess::success.phtml"
+               after="-">
+        </block>
+    </referenceContainer>
+</body>
+</page>

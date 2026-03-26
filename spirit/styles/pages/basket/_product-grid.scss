@@ -1,0 +1,234 @@
+.checkout-cart-index {
+  .page.messages {
+    text-align: center;
+
+    .messages {
+      margin: 0 0 16px;
+      display: block;
+    }
+  }
+}
+
+.cart-container {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: space-between;
+  margin: 0 0 50px;
+  @include breakpoint($desktop) {
+    flex-direction: row-reverse;
+  }
+
+  .form-cart {
+    width: 100%;
+    @include breakpoint($desktop) {
+      width: span(10);
+    }
+  }
+}
+
+.product-grid {
+  border: 1px solid $border;
+  border-radius: 4px;
+  padding: 22px 14px;
+  @include breakpoint($desktop) {
+    padding: 32px;
+  }
+
+  &__item {
+    border-top: 1px solid $border;
+    margin: 16px 0 0;
+    padding: 16px 0 0;
+
+    &:first-child {
+      border: 0;
+      margin: 0;
+      padding: 0;
+    }
+  }
+
+  &__name {
+    margin-right: auto;
+
+    a {
+      @include fontSize(14px);
+      text-decoration: none;
+      @include breakpoint($desktop) {
+        @include fontSize(16px)
+      }
+    }
+  }
+
+  &__quantity {
+    margin: 0 0 0 10px;
+
+    &-text {
+      display: none;
+    }
+
+    input.input-text {
+      font-size: 16px;
+      width: 34px;
+      height: 40px;
+      text-align: center;
+      padding: 0;
+      border: 1px solid $border;
+      border-left: 0;
+      border-right: 0;
+      border-radius: 0;
+      appearance: none;
+      @include breakpoint($desktop) {
+        width: 40px;
+      }
+    }
+
+    button {
+      width: 30px;
+      height: 40px;
+      border: 1px solid $border;
+      background: none;
+      font-size: 0;
+      cursor: pointer;
+      @include breakpoint($desktop) {
+        width: 40px;
+      }
+
+      &.product-qty-minus {
+        background: url("../images/icons/minus.svg") no-repeat center;
+        border-radius: 4px 0 0 4px;
+      }
+
+      &.product-qty-plus {
+        background: url("../images/icons/plus.svg") no-repeat center;
+        border-radius: 0 4px 4px 0;
+      }
+    }
+
+    label {
+      display: flex;
+    }
+  }
+
+  .col {
+    &.price {
+      display: none;
+    }
+
+    &.subtotal {
+      @include fontSize(14px);
+      font-weight: 600;
+      margin-right: auto;
+    }
+  }
+
+  &__item-wrapper {
+    display: flex;
+  }
+
+  &__item-info {
+    width: 100%;
+  }
+
+  &__item-row {
+    display: flex;
+
+    &:last-child {
+      margin-top: 15px;
+    }
+  }
+
+  &__image {
+    margin-right: 16px;
+    width: 80px;
+
+    img {
+      width: 100%;
+    }
+  }
+
+  // Edit/remove buttons
+  .action {
+    @include fontSize(14px);
+    padding: 0;
+    border: 0;
+    text-decoration: none;
+    text-align: right;
+    color: $primary;
+    margin: 0 0 0 10px;
+    @include breakpoint($desktop) {
+      margin: 0 0 0 16px;
+    }
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+
+  input::-webkit-outer-spin-button,
+  input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+
+  input[type=number] {
+    -moz-appearance: textfield;
+  }
+}
+
+// Product Configuration
+.product-config {
+  $this: &;
+  margin: 10px 0 0;
+
+  &.active {
+    #{$this}__button {
+      &::before {
+        transform: rotate(180deg);
+      }
+    }
+
+    #{$this}-table {
+      display: block;
+    }
+  }
+
+  &__button {
+    @include fontSize(14px);
+    padding: 0 20px 0 0;
+    margin: 0;
+    position: relative;
+    background: $white;
+    color: $textLight;
+    font-weight: 400;
+    text-align: left;
+    border: 0;
+    cursor: pointer;
+    width: auto;
+
+    &::before {
+      content: "";
+      background: url("../images/icons/arrow-down.svg") no-repeat center;
+      display: block;
+      width: 10px;
+      height: 6px;
+      position: absolute;
+      right: 0;
+      top: 50%;
+      margin: -3px 0 0;
+    }
+  }
+
+  &-table {
+    display: none;
+
+    &__row {
+      @include fontSize(13px);
+      display: flex;
+      justify-content: space-between;
+      margin: 8px 0;
+
+      &-label {
+        font-weight: 600;
+      }
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+    "name": "pinpoint/module-storeinfo",
+    "description": "Simple module to pull out store contact information in to a block template",
+    "type": "magento2-module",
+    "license": "proprietary",
+    "version": "0.0.2",
+    "authors": [
+        {
+            "email": "chris.wells@pinpointdesigns.co.uk",
+            "name": "Chris Wells"
+        }
+    ],
+    "minimum-stability": "dev",
+    "require": {},
+    "autoload": {
+        "psr-4": {
+            "Pinpoint\\StoreInfo\\": ""
+        },
+        "files": [
+            "registration.php"
+        ]
+    }
+}

@@ -1,0 +1,691 @@
+<?xml version="1.0" ?>
+<form xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Ui:etc/ui_configuration.xsd" component="Pinpoint_CarouselManager/js/form/components/form">
+	<argument name="data" xsi:type="array">
+		<item name="js_config" xsi:type="array">
+			<item name="provider" xsi:type="string">pinpoint_carouselmanager_carousel_form.carousel_form_data_source</item>
+			<item name="component" xsi:type="string">Pinpoint_CarouselManager/js/form/components/form</item>
+        </item>
+		<item name="label" translate="true" xsi:type="string">Carousel</item>
+	</argument>
+	<settings>
+		<buttons>
+			<button class="Pinpoint\CarouselManager\Block\Adminhtml\Carousel\Edit\BackButton" name="back"/>
+			<button class="Pinpoint\CarouselManager\Block\Adminhtml\Carousel\Edit\DeleteButton" name="delete"/>
+			<button class="Pinpoint\CarouselManager\Block\Adminhtml\Carousel\Edit\AddSlideButton" name="add_slide"/>
+            <button class="Pinpoint\CarouselManager\Block\Adminhtml\Carousel\Edit\SaveSplitButton" name="save"/>
+		</buttons>
+		<namespace>pinpoint_carouselmanager_carousel_form</namespace>
+		<dataScope>data</dataScope>
+		<deps>
+			<dep>pinpoint_carouselmanager_carousel_form.carousel_form_data_source</dep>
+		</deps>
+		<layout>
+			<navContainerName>left</navContainerName>
+			<type>tabs</type>
+		</layout>
+	</settings>
+	<dataSource name="carousel_form_data_source">
+		<argument name="data" xsi:type="array">
+			<item name="js_config" xsi:type="array">
+				<item name="component" xsi:type="string">Magento_Ui/js/form/provider</item>
+			</item>
+		</argument>
+		<settings>
+			<submitUrl path="pinpoint_carouselmanager/carousel/save"/>
+		</settings>
+		<dataProvider class="Pinpoint\CarouselManager\Model\Carousel\DataProvider" name="carousel_form_data_source">
+			<settings>
+				<requestFieldName>carousel_id</requestFieldName>
+				<primaryFieldName>carousel_id</primaryFieldName>
+			</settings>
+		</dataProvider>
+	</dataSource>
+	<fieldset name="general">
+		<settings>
+			<label>General Settings</label>
+		</settings>
+
+		<field formElement="hidden" name="carousel_id" sortOrder="5" />
+
+		<field formElement="input" name="name" sortOrder="10">
+			<settings>
+				<label translate="true">Name</label>
+				<validation>
+					<rule name="required-entry" xsi:type="boolean">true</rule>
+				</validation>
+			</settings>
+		</field>
+
+		<field formElement="input" name="identifier" sortOrder="20">
+			<settings>
+				<label translate="true">Identifier</label>
+				<validation>
+					<rule name="required-entry" xsi:type="boolean">true</rule>
+				</validation>
+			</settings>
+		</field>
+
+		<field name="store_ids" sortOrder="30">
+			<argument name="data" xsi:type="array">
+				<item name="options" xsi:type="object">Magento\Config\Model\Config\Source\Store</item>
+				<item name="config" xsi:type="array">
+					<item name="dataType" xsi:type="string">text</item>
+					<item name="label" translate="true" xsi:type="string">Stores</item>
+					<item name="formElement" xsi:type="string">multiselect</item>
+					<item name="validation" xsi:type="array">
+						<item name="required-entry" xsi:type="boolean">true</item>
+					</item>
+				</item>
+			</argument>
+		</field>
+
+		<field name="transition_speed" sortOrder="40"  formElement="input">
+			<settings>
+				<dataType>number</dataType>
+				<label translate="true">Transition Speed</label>
+                <notice translate="true">Number of milliseconds.</notice>
+                <validation>
+					<rule name="required-entry" xsi:type="boolean">true</rule>
+				</validation>
+			</settings>
+		</field>
+
+		<field name="transition_type" sortOrder="50"  formElement="select">
+			<settings>
+				<dataType>text</dataType>
+				<label translate="true">Transition Type</label>
+				<validation>
+					<rule name="required-entry" xsi:type="boolean">true</rule>
+				</validation>
+			</settings>
+			<formElements>
+				<select>
+					<settings>
+						<options>
+							<option name="1" xsi:type="array">
+								<item name="value" xsi:type="string">1</item>
+								<item name="label" xsi:type="string">Fade</item>
+							</option>
+							<option name="2" xsi:type="array">
+								<item name="value" xsi:type="string">2</item>
+								<item name="label" xsi:type="string">Slide</item>
+							</option>
+						</options>
+						<caption translate="true">-- Please Select --</caption>
+					</settings>
+				</select>
+			</formElements>
+		</field>
+
+		<field formElement="textarea" name="css_styles" sortOrder="60">
+			<settings>
+				<label translate="true">CSS Styles</label>
+                <notice translate="true">This must be valid CSS code.</notice>
+            </settings>
+		</field>
+
+		<modal name="test_modal">
+			<insertForm name="pinpoint_carouselmanager_new_slide_form_loader" component="Pinpoint_CarouselManager/js/form/components/insert-form">
+				<argument name="data" xsi:type="array">
+					<item name="config" xsi:type="array">
+						<item name="slideFormProvider" xsi:type="string">ns = pinpoint_carouselmanager_carousel_form, index = areas</item>
+					</item>
+				</argument>
+				<settings>
+					<formSubmitType>ajax</formSubmitType>
+					<renderUrl path="mui/index/render_handle">
+						<param name="handle">pinpoint_carouselmanager_new_slide</param>
+						<param name="buttons">1</param>
+					</renderUrl>
+					<loading>false</loading>
+					<toolbarContainer>${ $.parentName }</toolbarContainer>
+					<externalProvider>${ $.ns }.insert_form_example_data_source</externalProvider>
+					<exports>
+						<link name="carouselId">${ $.externalProvider }:data.carousel_id</link>
+					</exports>
+					<imports>
+						<link name="carouselId">${ $.provider}:data.carousel_id</link>
+					</imports>
+					<ns>pinpoint_carouselmanager_new_slide_form</ns>
+				</settings>
+			</insertForm>
+		</modal>
+
+		<button name="add_slide">
+			<argument name="data" xsi:type="array">
+				<item name="config" xsi:type="array">
+					<item name="buttonClasses" xsi:type="string">add-slide-button hidden</item>
+					<item name="actions" xsi:type="array">
+						<item name="0" xsi:type="array">
+							<item name="targetName" xsi:type="string">${ $.parentName}.test_modal.pinpoint_carouselmanager_new_slide_form_loader</item>
+							<item name="actionName" xsi:type="string">destroyInserted</item>
+						</item>
+						<item name="1" xsi:type="array">
+							<item name="targetName" xsi:type="string">${ $.parentName}.test_modal</item>
+							<item name="actionName" xsi:type="string">openModal</item>
+						</item>
+						<item name="2" xsi:type="array">
+							<item name="targetName" xsi:type="string">${ $.parentName}.test_modal.pinpoint_carouselmanager_new_slide_form_loader</item>
+							<item name="actionName" xsi:type="string">render</item>
+						</item>
+					</item>
+				</item>
+			</argument>
+			<settings>
+				<displayAsLink>false</displayAsLink>
+				<title translate="true">Add Slide</title>
+				<imports>
+					<link name="carouselId">${ $.provider}:data.carousel_id</link>
+				</imports>
+			</settings>
+		</button>
+		<container name="custom_html_container">
+			<htmlContent name="html_content">
+				<argument name="block" xsi:type="object">Pinpoint\CarouselManager\Block\Adminhtml\Carousel\Footer</argument>
+			</htmlContent>
+		</container>
+	</fieldset>
+
+	<fieldset name="slide_demo" class="Pinpoint\CarouselManager\Ui\Component\Form\SlideFieldset">
+		<field formElement="hidden" name="slide_id" />
+
+		<field name="device_switcher" formElement="checkbox" component="Pinpoint_CarouselManager/js/form/components/device-switcher" sortOrder="5" >
+			<settings>
+				<label translate="true">Device Switcher</label>
+				<tooltip>
+					<description translate="true">Switch device</description>
+				</tooltip>
+			</settings>
+			<formElements>
+				<checkbox>
+					<settings>
+						<prefer>toggle</prefer>
+						<valueMap>
+							<map name="false" xsi:type="boolean">false</map>
+							<map name="true" xsi:type="boolean">true</map>
+						</valueMap>
+					</settings>
+				</checkbox>
+			</formElements>
+		</field>
+
+		<container name="title_container">
+			<argument name="data" xsi:type="array">
+				<item name="config" xsi:type="array">
+					<item name="template" xsi:type="string">Pinpoint_CarouselManager/form/components/complex</item>
+					<item name="sortOrder" xsi:type="number">09</item>
+                    <item name="dataScope" xsi:type="boolean">false</item>
+					<item name="label" xsi:type="string">Title</item>
+				</item>
+			</argument>
+
+			<field formElement="input" name="title" sortOrder="10">
+				<argument name="data" xsi:type="array">
+					<item name="config" xsi:type="array">
+						<item name="additionalClasses" xsi:type="string">desktop</item>
+					</item>
+				</argument>
+				<settings>
+					<label translate="true">Desktop Title</label>
+					<validation>
+						<rule name="required-entry" xsi:type="boolean">true</rule>
+					</validation>
+				</settings>
+			</field>
+
+			<field formElement="input" name="mobile_title" sortOrder="20">
+				<argument name="data" xsi:type="array">
+					<item name="config" xsi:type="array">
+						<item name="additionalClasses" xsi:type="string">mobile</item>
+					</item>
+				</argument>
+				<settings>
+					<label translate="true">Mobile Title</label>
+				</settings>
+			</field>
+
+			<field name="title_colour" sortOrder="70" formElement="colorPicker">
+				<settings>
+					<label translate="true">Colour</label>
+					<componentType>colorPicker</componentType>
+					<placeholder translate="true">No Colour</placeholder>
+					<validation>
+						<rule name="validate-color" xsi:type="boolean">true</rule>
+					</validation>
+					<dataType>text</dataType>
+				</settings>
+				<formElements>
+					<colorPicker>
+						<settings>
+							<colorPickerMode>full</colorPickerMode>
+							<colorFormat>hex</colorFormat>
+						</settings>
+					</colorPicker>
+				</formElements>
+			</field>
+
+			<field name="title_font" formElement="select">
+				<settings>
+					<dataType>text</dataType>
+					<label translate="true">Font</label>
+				</settings>
+				<formElements>
+					<select>
+						<settings>
+							<options class="Pinpoint\CarouselManager\Model\Source\Slide\Font"/>
+                            <caption translate="true">-- Please Select --</caption>
+                        </settings>
+					</select>
+				</formElements>
+			</field>
+
+			<field name="title_style" formElement="select">
+				<settings>
+					<dataType>text</dataType>
+					<label translate="true">Font Style</label>
+				</settings>
+				<formElements>
+					<select>
+						<settings>
+							<options class="Pinpoint\CarouselManager\Model\Source\Slide\Style"/>
+						</settings>
+					</select>
+				</formElements>
+			</field>
+
+            <field name="header_style" formElement="select">
+                <settings>
+                    <dataType>text</dataType>
+                    <label translate="true">Header Style</label>
+                </settings>
+                <formElements>
+                    <select>
+                        <settings>
+                            <options class="Pinpoint\CarouselManager\Model\Source\Slide\Header"/>
+                        </settings>
+                    </select>
+                </formElements>
+            </field>
+		</container>
+
+		<container name="body_container" >
+			<argument name="data" xsi:type="array">
+				<item name="config" xsi:type="array">
+					<item name="template" xsi:type="string">Pinpoint_CarouselManager/form/components/complex</item>
+					<item name="sortOrder" xsi:type="number">20</item>
+                    <item name="dataScope" xsi:type="boolean">false</item>
+					<item name="label" xsi:type="string">Body</item>
+				</item>
+			</argument>
+
+			<field formElement="textarea" name="body" sortOrder="30">
+				<argument name="data" xsi:type="array">
+					<item name="config" xsi:type="array">
+						<item name="additionalClasses" xsi:type="string">desktop</item>
+					</item>
+				</argument>
+				<settings>
+					<label translate="true">Body</label>
+				</settings>
+			</field>
+
+			<field formElement="textarea" name="mobile_body" sortOrder="40">
+				<argument name="data" xsi:type="array">
+					<item name="config" xsi:type="array">
+						<item name="additionalClasses" xsi:type="string">mobile</item>
+					</item>
+				</argument>
+				<settings>
+					<label translate="true">Mobile Body</label>
+				</settings>
+			</field>
+
+			<field name="body_colour" sortOrder="70" formElement="colorPicker">
+				<settings>
+					<label translate="true">Colour</label>
+					<componentType>colorPicker</componentType>
+					<placeholder translate="true">No Colour</placeholder>
+					<validation>
+						<rule name="validate-color" xsi:type="boolean">true</rule>
+					</validation>
+					<dataType>text</dataType>
+				</settings>
+				<formElements>
+					<colorPicker>
+						<settings>
+							<colorPickerMode>full</colorPickerMode>
+							<colorFormat>hex</colorFormat>
+						</settings>
+					</colorPicker>
+				</formElements>
+			</field>
+
+			<field name="body_font" formElement="select">
+				<settings>
+					<dataType>text</dataType>
+					<label translate="true">Font</label>
+				</settings>
+				<formElements>
+					<select>
+						<settings>
+							<options class="Pinpoint\CarouselManager\Model\Source\Slide\Font"/>
+                            <caption translate="true">-- Please Select --</caption>
+						</settings>
+					</select>
+				</formElements>
+			</field>
+
+			<field name="body_style" formElement="select">
+				<settings>
+					<dataType>text</dataType>
+					<label translate="true">Font Style</label>
+				</settings>
+				<formElements>
+					<select>
+						<settings>
+							<options class="Pinpoint\CarouselManager\Model\Source\Slide\Style"/>
+						</settings>
+					</select>
+				</formElements>
+			</field>
+		</container>
+
+        <field formElement="input" name="video_id" sortOrder="45">
+            <settings>
+                <label translate="true">Vimeo Video ID</label>
+            </settings>
+        </field>
+
+		<field name="background_image" formElement="imageUploader" sortOrder="50">
+			<argument name="data" xsi:type="array">
+				<item name="config" xsi:type="array">
+					<item name="additionalClasses" xsi:type="string">desktop</item>
+				</item>
+			</argument>
+			<settings>
+				<label translate="true">Background Image</label>
+				<componentType>imageUploader</componentType>
+			</settings>
+			<formElements>
+				<imageUploader>
+					<settings>
+						<allowedExtensions>jpg jpeg gif png</allowedExtensions>
+						<maxFileSize>2097152</maxFileSize>
+						<uploaderConfig>
+							<param xsi:type="string" name="url">pinpoint_carouselmanager/slide/upload</param>
+						</uploaderConfig>
+					</settings>
+				</imageUploader>
+			</formElements>
+		</field>
+
+		<field name="background_image_link" sortOrder="55" formElement="input">
+			<settings>
+				<label translate="true">Background Image Link</label>
+			</settings>
+		</field>
+
+		<field name="mobile_background_image" formElement="imageUploader" sortOrder="50" >
+			<argument name="data" xsi:type="array">
+				<item name="config" xsi:type="array">
+					<item name="additionalClasses" xsi:type="string">mobile</item>
+				</item>
+			</argument>
+			<settings>
+				<notice translate="true">Some notice.</notice>
+				<label translate="true">Mobile Background Image</label>
+				<componentType>imageUploader</componentType>
+			</settings>
+			<formElements>
+				<imageUploader>
+					<settings>
+						<allowedExtensions>jpg jpeg gif png</allowedExtensions>
+						<maxFileSize>2097152</maxFileSize>
+						<uploaderConfig>
+							<param xsi:type="string" name="url">pinpoint_carouselmanager/slide/upload</param>
+						</uploaderConfig>
+					</settings>
+				</imageUploader>
+			</formElements>
+		</field>
+
+		<field name="background_colour" sortOrder="60" formElement="colorPicker">
+			<settings>
+				<label translate="true">Background Colour</label>
+				<componentType>colorPicker</componentType>
+				<placeholder translate="true">No Colour</placeholder>
+				<validation>
+					<rule name="validate-color" xsi:type="boolean">true</rule>
+				</validation>
+				<dataType>text</dataType>
+			</settings>
+			<formElements>
+				<colorPicker>
+					<settings>
+						<colorPickerMode>full</colorPickerMode>
+						<colorFormat>hex</colorFormat>
+					</settings>
+				</colorPicker>
+			</formElements>
+		</field>
+
+		<field name="margins_and_padding" sortOrder="70" formElement="input" component="Magento_PageBuilder/js/form/element/margins-and-padding">
+			<argument name="data" xsi:type="array">
+				<item name="config" xsi:type="array">
+					<item name="default" xsi:type="string">{"margin":{"top":"0","right":"0","bottom":"0","left":"0"},"padding":{"top":"0","right":"0","bottom":"0","left":"0"}}</item>
+					<item name="additionalClasses" xsi:type="string">desktop</item>
+				</item>
+			</argument>
+			<settings>
+				<label translate="true">Margins and Padding</label>
+				<placeholder translate="true">Default</placeholder>
+				<validation>
+					<rule name="validate-number" xsi:type="boolean">true</rule>
+					<rule name="less-than-equals-to" xsi:type="number">999</rule>
+					<rule name="greater-than-equals-to" xsi:type="number">-999</rule>
+				</validation>
+			</settings>
+		</field>
+
+		<field name="mobile_margins_and_padding" sortOrder="80" formElement="input" component="Magento_PageBuilder/js/form/element/margins-and-padding">
+			<argument name="data" xsi:type="array">
+				<item name="config" xsi:type="array">
+					<item name="default" xsi:type="string">{"margin":{"top":"0","right":"0","bottom":"0","left":"0"},"padding":{"top":"0","right":"0","bottom":"0","left":"0"}}</item>
+					<item name="additionalClasses" xsi:type="string">mobile</item>
+				</item>
+			</argument>
+			<settings>
+				<label translate="true">Mobile Margins and Padding</label>
+				<placeholder translate="true">Default</placeholder>
+				<validation>
+					<rule name="validate-number" xsi:type="boolean">true</rule>
+					<rule name="less-than-equals-to" xsi:type="number">999</rule>
+					<rule name="greater-than-equals-to" xsi:type="number">-999</rule>
+				</validation>
+			</settings>
+		</field>
+
+		<field name="layout" formElement="select" sortOrder="90" component="Pinpoint_CarouselManager/js/form/element/visual-select">
+			<argument name="data" xsi:type="array">
+				<item name="config" xsi:type="array">
+					<item name="default" xsi:type="string">poster</item>
+				</item>
+			</argument>
+			<settings>
+				<label translate="true">Layout</label>
+				<additionalClasses>
+					<class name="admin__field-wide">true</class>
+					<class name="admin__field-visual-select-container">true</class>
+					<class name="desktop">true</class>
+				</additionalClasses>
+				<dataType>text</dataType>
+				<elementTmpl>Pinpoint_CarouselManager/form/element/visual-select</elementTmpl>
+			</settings>
+			<formElements>
+				<select>
+					<settings>
+						<options class="LayoutSourceSlide" />
+					</settings>
+				</select>
+			</formElements>
+		</field>
+
+		<field name="mobile_layout" formElement="select" sortOrder="90" component="Pinpoint_CarouselManager/js/form/element/visual-select">
+			<argument name="data" xsi:type="array">
+				<item name="config" xsi:type="array">
+					<item name="default" xsi:type="string">poster</item>
+				</item>
+			</argument>
+			<settings>
+				<label translate="true">Mobile Layout</label>
+				<additionalClasses>
+					<class name="admin__field-wide">true</class>
+					<class name="admin__field-visual-select-container">true</class>
+					<class name="mobile">true</class>
+				</additionalClasses>
+				<dataType>text</dataType>
+				<elementTmpl>Pinpoint_CarouselManager/form/element/visual-select</elementTmpl>
+			</settings>
+			<formElements>
+				<select>
+					<settings>
+						<options class="LayoutSourceSlide" />
+					</settings>
+				</select>
+			</formElements>
+		</field>
+
+		<field formElement="input" name="sort_order" sortOrder="110">
+			<settings>
+				<dataType>number</dataType>
+				<label translate="true">Sort Order</label>
+			</settings>
+		</field>
+
+		<container name="cta_1">
+			<argument name="data" xsi:type="array">
+				<item name="config" xsi:type="array">
+					<item name="template" xsi:type="string">Pinpoint_CarouselManager/form/components/complex</item>
+					<item name="label" xsi:type="string">CTA #1</item>
+				</item>
+			</argument>
+			<field formElement="hidden" name="slide_cta_id" />
+			<field name="text" sortOrder="10"  formElement="input">
+				<argument name="data" xsi:type="array">
+					<item name="config" xsi:type="array">
+						<item name="additionalClasses" xsi:type="string">desktop</item>
+					</item>
+				</argument>
+				<settings>
+					<label translate="true">Text</label>
+				</settings>
+			</field>
+			<field name="mobile_text" sortOrder="20"  formElement="input">
+				<argument name="data" xsi:type="array">
+					<item name="config" xsi:type="array">
+						<item name="additionalClasses" xsi:type="string">mobile</item>
+					</item>
+				</argument>
+				<settings>
+					<label translate="true">Mobile Text</label>
+				</settings>
+			</field>
+
+			<field name="button_type" sortOrder="30"  formElement="select">
+				<argument name="data" xsi:type="array">
+					<item name="config" xsi:type="array">
+						<item name="additionalClasses" xsi:type="string">desktop</item>
+					</item>
+				</argument>
+				<settings>
+					<dataType>text</dataType>
+					<label translate="true">Button Type</label>
+				</settings>
+				<formElements>
+                    <select>
+                        <settings>
+                            <options class="Pinpoint\CarouselManager\Model\Source\Slide\ButtonType"/>
+                        </settings>
+                    </select>
+				</formElements>
+			</field>
+
+			<field name="link" sortOrder="40"  formElement="input">
+				<settings>
+					<label translate="true">Link</label>
+				</settings>
+			</field>
+
+			<field name="event_action" sortOrder="50"  formElement="input">
+				<settings>
+					<label translate="true">Google Analytics Event Action</label>
+				</settings>
+			</field>
+
+            <field name="event_category" sortOrder="51"  formElement="input">
+                <settings>
+                    <label translate="true">Google Analytics Event Category</label>
+                </settings>
+            </field>
+
+			<field name="border_colour" sortOrder="60" formElement="colorPicker">
+				<settings>
+					<label translate="true">Button Border Colour</label>
+					<componentType>colorPicker</componentType>
+					<placeholder translate="true">No Colour</placeholder>
+					<validation>
+						<rule name="validate-color" xsi:type="boolean">true</rule>
+					</validation>
+					<dataType>text</dataType>
+				</settings>
+				<formElements>
+					<colorPicker>
+						<settings>
+							<colorPickerMode>full</colorPickerMode>
+							<colorFormat>hex</colorFormat>
+						</settings>
+					</colorPicker>
+				</formElements>
+			</field>
+
+			<field name="border_background_colour" sortOrder="70" formElement="colorPicker">
+				<settings>
+					<label translate="true">Button Background Colour</label>
+					<componentType>colorPicker</componentType>
+					<placeholder translate="true">No Colour</placeholder>
+					<validation>
+						<rule name="validate-color" xsi:type="boolean">true</rule>
+					</validation>
+					<dataType>text</dataType>
+				</settings>
+				<formElements>
+					<colorPicker>
+						<settings>
+							<colorPickerMode>full</colorPickerMode>
+							<colorFormat>hex</colorFormat>
+						</settings>
+					</colorPicker>
+				</formElements>
+			</field>
+
+			<field name="target" sortOrder="70" formElement="select">
+				<settings>
+					<dataType>text</dataType>
+					<label translate="true">Target</label>
+				</settings>
+				<formElements>
+					<select>
+						<settings>
+                            <options class="Pinpoint\CarouselManager\Model\Source\Slide\TargetType"/>
+						</settings>
+					</select>
+				</formElements>
+			</field>
+		</container>
+        <container name="slide_custom_html_container">
+            <htmlContent name="slide_html_content">
+                <argument name="block" xsi:type="object">Pinpoint\CarouselManager\Block\Adminhtml\Carousel\Slide\Footer</argument>
+            </htmlContent>
+        </container>
+	</fieldset>
+</form>

@@ -1,0 +1,49 @@
+.block-customer-login {
+  background: $shade;
+  margin-bottom: 24px;
+  @include breakpoint($desktop) {
+    margin-bottom: 0;
+  }
+
+  fieldset {
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .block-title {
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 32px;
+    color: $headingText;
+    margin-bottom: 32px;
+    @include breakpoint($desktop) {
+      font-size: 32px;
+      line-height: 40px;
+    }
+  }
+
+  .field.note {
+    font-size: 14px;
+    line-height: 22px;
+    color: $headingText;
+    margin-bottom: 32px;
+  }
+
+  .actions-toolbar {
+    > div {
+      @include breakpoint($desktop) {
+        display: inline-block;
+      }
+
+      &.secondary .action {
+        @extend %secondary-button;
+        text-align: center;
+        display: inline-block;
+        @include breakpoint($desktop) {
+          margin-left: 16px;
+        }
+      }
+    }
+  }
+}

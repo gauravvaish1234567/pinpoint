@@ -1,0 +1,28 @@
+.contact-index-index {
+  .column.main {
+    display: flex;
+    flex-flow: column-reverse nowrap;
+    margin-bottom: 133px;
+    @include breakpoint($desktop) {
+      flex-flow: row-reverse nowrap;
+      justify-content: space-between;
+    }
+
+    .block-contactinfo,
+    .form.contact {
+      width: 100%;
+      flex-basis: span(4);
+      border-radius: 4px;
+      @include breakpoint($desktop) {
+        flex-basis: span(8);
+      }
+    }
+
+    .form.contact {
+      margin-bottom: 24px;
+      @include breakpoint($desktop) {
+        margin-bottom: 0;
+      }
+    }
+  }
+}

@@ -1,0 +1,41 @@
+<?php
+/**
+ * Copyright © Magento, Inc. All rights reserved.
+ * See COPYING.txt for license details.
+ */
+
+/** @var \Pinpoint\StoreInfo\Block\StoreInfo $block */
+
+/**
+ * Information for this page can be added via the admin at:
+ * Stores | Configuration | General | General | Store Information
+ */
+?>
+
+<div class="block block-contactinfo contact-info">
+    <div class="block block-title contact-info__title"><strong><?= $block->escapeHtml(__('Contact Information')) ?></strong></div>
+    <div class="block block-content contact-info__content">
+        <div class="contact-info__row">
+            <p><?= $block->escapeHtml(__('Please contact us about anything at all.')) ?></p>
+        </div>
+        <?php if ($block->getPhoneNumber()): ?>
+        <div class="contact-info__row contact-info__row--phone">
+            <div class="contact-info__title"><?= $block->escapeHtml(__('Phone')) ?></div>
+            <div class="contact-info__info"><a href="tel:<?= $block->getPhoneNumber() ?>"><?= $block->getPhoneNumber() ?></a></div>
+            <div class="contact-info__text"><?= $block->escapeHtml(__('Call the helpline for concerns, product questions, or anything else. We’re here for you 24 hours a day - 365 days a year.')) ?></div>
+        </div>
+        <?php endif; ?>
+        <?php if ($block->getStoreEmail()): ?>
+        <div class="contact-info__row contact-info__row--email">
+            <div class="contact-info__title"><?= $block->escapeHtml(__('Email')) ?></div>
+            <div class="contact-info__info"><a href="mailto:<?= $block->getStoreEmail() ?>"><?= $block->getStoreEmail() ?></a></div>
+        </div>
+        <?php endif; ?>
+        <?php if ($block->getStoreAddress()): ?>
+        <div class="contact-info__row contact-info__row--address">
+            <div class="contact-info__title"><?= $block->escapeHtml(__('Address')) ?></div>
+            <div class="contact-info__info"><?= $block->getStoreAddress() ?></div>
+        </div>
+        <?php endif; ?>
+    </div>
+</div>

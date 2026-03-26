@@ -1,0 +1,13 @@
+<script>
+    require([
+        'jquery',
+    ], function ($) {
+        $(document).ready(function ($) {
+
+            $(document).on('click', '.slide-cancel', function(){
+                $('button.action-close').click();
+            });
+
+        });
+    });
+</script>

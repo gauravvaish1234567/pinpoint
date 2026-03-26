@@ -1,0 +1,81 @@
+.form-create-account {
+  max-width: 600px;
+  background: $shade;
+  padding: 32px;
+  margin: 0 auto 32px;
+
+  fieldset {
+    margin: 0;
+    padding: 0;
+    border: 0;
+
+    &.account {
+      .legend {
+        display: none;
+      }
+    }
+
+    .field {
+      font-size: 14px;
+      line-height: 22px;
+      color: $headingText;
+
+      &.password {
+        margin-bottom: 24px;
+      }
+    }
+  }
+
+  legend span {
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 32px;
+    color: $headingText;
+    margin-bottom: 32px;
+    @include breakpoint($desktop) {
+      font-size: 32px;
+      line-height: 40px;
+    }
+  }
+
+  .name-container,
+  .password-container {
+    @include breakpoint($desktop) {
+      display: flex;
+      justify-content: space-between;
+
+      .field {
+        flex: 1;
+
+        &-name-firstname,
+        &.password {
+          padding-right: 5px;
+        }
+
+        &-name-lastname,
+        &.confirmation {
+          padding-left: 5px;
+        }
+      }
+    }
+  }
+
+  .actions-toolbar {
+    > div {
+      @include breakpoint($desktop) {
+        display: inline-block;
+      }
+    }
+
+    .secondary .action {
+      @extend %secondary-button;
+      display: inline-block;
+      text-align: center;
+    }
+  }
+  
+  .newsletter {
+    padding: inherit;
+    background: none;
+  }
+}

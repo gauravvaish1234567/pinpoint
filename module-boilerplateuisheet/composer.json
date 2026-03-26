@@ -1,0 +1,23 @@
+{
+  "name": "pinpoint/module-boilerplateuisheet",
+  "description": "Base UI Sheet with Common HTML Elements",
+  "type": "magento2-module",
+  "version": "1.0.0",
+  "license": "proprietary",
+  "authors": [
+    {
+      "email": "liam.kilkenny@pinpointdesigns.co.uk",
+      "name": "Liam Kilkenny"
+    }
+  ],
+  "minimum-stability": "dev",
+  "require": {},
+  "autoload": {
+    "files": [
+      "registration.php"
+    ],
+    "psr-4": {
+      "Pinpoint\\BoilerplateUiSheet\\": ""
+    }
+  }
+}

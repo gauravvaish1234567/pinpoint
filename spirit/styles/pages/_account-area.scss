@@ -1,0 +1,762 @@
+$block-padding: 32px;
+
+.nav-sections {
+  display: none;
+}
+
+.mob-hide {
+  display: none;
+  @include breakpoint($desktop) {
+    display: block;
+  }
+}
+
+.desktop-hide {
+  display: block;
+  @include breakpoint($desktop) {
+    display: none;
+  }
+}
+
+.customer-account-index,
+.sales-order-history,
+.customer-account-edit,
+.customer-address-index,
+.customer-address-form,
+.newsletter-manage-index,
+.sales-order-view,
+.review-customer-index,
+.review-customer-view,
+.vault-cards-listaction {
+  .page-title-wrapper {
+    @include breakpoint($desktop) {
+      margin: 0 auto 32px;
+    }
+    .page-title {
+      margin-top: 0;
+      text-transform: none;
+    }
+    .order-status,
+    .order-date,
+    .actions-toolbar {
+      margin: 0 0 16px;
+      display: block;
+    }
+    a {
+      @extend .primary;
+      margin-right: 16px;
+    }
+  }
+
+  .columns {
+    margin: 0 auto 60px;
+
+    .hide {
+      display: none;
+    }
+
+    .column.main {
+      order: 2;
+      .order-links,
+      .order-title {
+        display: none;
+      }
+      .rating-summary {
+        .label {
+          display: none;
+        }
+      }
+      .rating-result {
+        background-color: $border;
+        height: 20px;
+        width: 100px;
+        position: relative;
+
+        &::before {
+          content: "";
+          width: 100px;
+          height: 20px;
+          display: block;
+          position: absolute;
+          top: 0;
+          left: 0;
+          background: url("../images/icons/star-stencil2.svg") 50% 50% no-repeat;
+          background-size: contain;
+          z-index: 10;
+        }
+
+        span {
+          background-color: $primary;
+          height: 20px;
+          display: block;
+          position: relative;
+          top: 0;
+          left: 0;
+
+          span {
+            @extend %visually-hidden;
+          }
+        }
+      }
+      .table-reviews {
+        thead {
+          display: none;
+        }
+        @include breakpoint($desktop) {
+          display: table;
+          thead {
+            display: table-header-group;
+          }
+        }
+        tbody {
+          .product-name {
+            font-weight: lighter;
+            a {
+              color: $headingText;
+            }
+          }
+        }
+        .summary {
+          display: flex;
+        }
+        .action.more {
+          font-weight: lighter;
+        }
+      }
+      .actions-toolbar {
+        .secondary {
+          .action.back {
+            display: none;
+          }
+        }
+      }
+      .orders-history {
+        .table-order-items {
+          tbody tr td {
+            &:first-of-type,
+            &:last-of-type {
+              padding-top: 9px;
+              padding-bottom: 9px;
+            }
+          }
+        }
+      }
+    }
+
+    .sidebar.sidebar-main {
+      order: 1;
+    }
+
+    .required {
+      label {
+        display: flex;
+
+        &::after {
+          content: " ";
+        }
+      }
+    }
+  }
+
+  .page-main {
+    padding: 0 16px;
+    @include breakpoint($desktop) {
+      padding: 0;
+    }
+  }
+
+  .sidebar-additional {
+    display: none;
+  }
+}
+
+.customer-account-index,
+.customer-address-index,
+.customer-address-form,
+.customer-account-edit,
+.newsletter-manage-index,
+.wishlist-index-index,
+.review-customer-view {
+  color: $headingText;
+
+  h2 {
+    margin: 0;
+  }
+
+  h2.recent-orders {
+    padding-bottom: 32px;
+    border-bottom: 1px solid $border;
+    @include breakpoint($desktop) {
+      padding-bottom: 0;
+      border-bottom: 0;
+    }
+  }
+
+  .page-title {
+    margin: 48px 32px 48px 0;
+    @include breakpoint($desktop) {
+      margin-left: auto;
+      margin-right: auto;
+      margin-top: 0;
+      padding-left: 24px;
+    }
+  }
+
+  .block:not(.page-header .block, .block.account-nav) {
+    border: 1px solid $border;
+    padding: $block-padding;
+    margin-bottom: 24px;
+  }
+
+  .block.account-nav {
+    border: 0;
+    padding: 0;
+    margin-bottom: 0;
+  }
+
+  .block-dashboard-addresses,
+  .block-dashboard-orders {
+    @include breakpoint($desktop) {
+      position: relative;
+    }
+  }
+
+  .block-dashboard-info,
+  .block-addresses-default,
+  .block-addresses-list,
+  .block-dashboard-addresses {
+    .block-title {
+      strong {
+        @include subHeader;
+      }
+    }
+    .block-content {
+      @include breakpoint($desktop) {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        grid-gap: 24px;
+      }
+    }
+  }
+
+  .block-content,
+  .table-wrapper {
+    .box,
+    table {
+      margin-top: 32px;
+      padding: 0;
+      border: 0;
+    }
+  }
+
+  p,
+  address {
+    font-size: 14px;
+    line-height: 22px;
+    letter-spacing: normal;
+    color: $text;
+    font-style: normal;
+    margin: 16px 0;
+  }
+
+  .action.edit {
+    text-decoration: none;
+    color: $primary;
+    font-size: 14px;
+    line-height: 22px;
+    margin-top: 16px;
+    display: block;
+    padding: 0;
+  }
+
+  .block-dashboard-addresses {
+    position: relative;
+  }
+
+  .action.action-button,
+  .acc-view-all {
+    width: 100%;
+    padding: 9px;
+    box-sizing: border-box;
+    border: 1px solid $buttonBorder;
+    border-radius: 4px;
+    background-color: $white;
+    box-shadow: 0 1px 2px 0 rgba(33, 43, 54, .1);
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0;
+    line-height: 22px;
+    color: $text;
+    text-align: center;
+    text-decoration: none;
+    @include breakpoint($desktop) {
+      position: absolute;
+      top: 32px;
+      width: unset;
+      right: 32px;
+      margin-top: 0;
+    }
+  }
+
+  .acc-view-all {
+    display: block;
+    margin-top: 32px;
+    @include breakpoint($desktop) {
+      margin-top: 0;
+    }
+  }
+
+  .order-mob-list {
+    margin-top: 15px;
+    color: $text;
+    font-size: 14px;
+    line-height: 22px;
+    border-bottom: 1px solid $border;
+
+    .strong {
+      font-weight: 600;
+    }
+
+    div {
+      margin-bottom: 8px;
+    }
+
+    div.status-line {
+      margin-bottom: 16px;
+    }
+
+    div.actions-line {
+      margin-bottom: 16px;
+
+      a {
+        color: $primary;
+        text-decoration: none;
+        margin-right: 16px;
+      }
+    }
+
+    .ship-to-line {
+      text-transform: capitalize;
+    }
+
+    .order-status {
+      color: $primary;
+      font-size: 12px;
+      letter-spacing: 0;
+      line-height: 20px;
+      padding: 1px 6px;
+      background-color: rgba(72, 192, 190, .2);
+      text-transform: uppercase;
+      border-radius: 2px;
+      display: inline-block;
+    }
+  }
+  .column.main {
+    .address-grid-container {
+      border: solid 1px $border;
+      padding: 32px;
+      margin-bottom: 24px;
+      background-color: $background-light;
+      .block-addresses-list {
+        border: 0;
+        margin-bottom: 0;
+        padding: 0;
+        .block-content {
+          .empty {
+            margin: 32px 0 32px 0;
+          }
+        }
+      }
+    }
+    .form-address-edit,
+    .form-edit-account,
+    .form-newsletter-manage,
+    .form-wishlist-items,
+    .customer-review {
+      border: solid 1px $border;
+      padding: 32px;
+      .legend {
+        margin-bottom: 16px;
+      }
+      fieldset {
+        border: 0;
+        margin-bottom: 32px;
+        .legend {
+          span {
+            @include fontSize(24px);
+            font-weight: bolder;
+            @include breakpoint($desktop) {
+              @include fontSize(32px);
+            }
+          }
+        }
+        .field {
+          margin-bottom: 16px;
+          .control {
+            @include breakpoint($desktop) {
+              input {
+                max-width: 420px;
+              }
+              select {
+                max-width: 420px;
+              }
+            }
+            #password-strength-meter-container {
+              max-width: 420px;
+              .password-strength-meter {
+                @include fontSize(12px);
+                width: fit-content;
+                float: right;
+                border: solid 1px $border;
+                padding: 8px;
+                margin-bottom: 8px;
+                font-weight: bolder;
+              }
+            }
+          }
+        }
+        &:nth-child(2) {
+          margin-bottom: 16px;
+        }
+        .mage-error {
+          max-width: 420px;
+        }
+      }
+      .actions-toolbar {
+        .secondary {
+          .action.back {
+            display: none;
+          }
+        }
+      }
+      .product-details {
+        display: flex;
+        flex-direction: row;
+        padding: 32px;
+        .product-media {
+          width: 40%;
+          @include breakpoint($desktop) {
+            width: auto;
+          }
+        }
+        .product-info {
+          margin-left: 32px;
+          h2 {
+            @include fontSize(16px);
+            font-weight: normal;
+          }
+          .rating-average-label {
+            display: none;
+          }
+          .reviews-actions {
+            display: none;
+          }
+        }
+      }
+      .review-details {
+        padding: 32px;
+        background-color: $background-light;
+        .title {
+          @include fontSize(32px);
+          margin-bottom: 32px;
+        }
+        .review-title {
+          font-weight: bolder;
+          margin-bottom: 16px;
+          margin-top: 8px;
+        }
+        .review-content {
+          @include fontSize(14px);
+          line-height: 22px;
+          color: $textLight;
+        }
+        .review-date {
+          margin-top: 16px;
+          color: $textLight;
+        }
+        .rating-summary {
+          .rating-label {
+            display: none;
+          }
+        }
+      }
+    }
+    .customer-review {
+      padding: 0;
+    }
+    .form-newsletter-manage {
+      .fieldset {
+        margin-bottom: 0;
+      }
+      .actions-toolbar {
+        padding: 16px;
+      }
+    }
+  }
+}
+
+.ordered {
+  .actions-toolbar {
+    margin: 24px 0 0;
+    a {
+      @extend .primary;
+    }
+  }
+}
+
+.sales-order-view {
+  .main-title-container {
+    margin-bottom: 32px;
+  }
+  .order-details-container {
+    padding: 32px;
+    border: solid 1px $border;
+    border-bottom: 0;
+    .page-title-wrapper {
+      display: flex;
+      flex-direction: column;
+      @include breakpoint($desktop) {
+        flex-direction: row;
+        .page-title {
+          width: 50%;
+        }
+        .actions-toolbar {
+          width: 50%;
+        }
+      }
+      .page-title {
+        margin: 0;
+      }
+      .order-actions-toolbar {
+        margin-top: 32px;
+        @include breakpoint($desktop) {
+          margin: 0;
+        }
+        .actions {
+          display: flex;
+          align-items: center;
+          justify-content: flex-end;
+          .print {
+            order: -1;
+            background-color: $white;
+            border: solid 1px $border;
+            color: $text;
+          }
+          a {
+            padding: 9px;
+            text-align: center;
+          }
+        }
+      }
+      .order-status {
+        display: none;
+      }
+      .order-date {
+        display: none;
+      }
+    }
+    .order-items {
+      .table-order-items {
+        border: 0;
+        padding: 0;
+      }
+    }
+    .order-details-items {
+      .actions-toolbar {
+        display: none;
+      }
+    }
+  }
+  .block-order-details-view {
+    border: solid 1px $border;
+    border-top: 0;
+    margin-top: 0;
+    background-color: $background-light;
+    .box {
+      border: 0;
+    }
+  }
+}
+
+.block-order-details-view {
+  margin: 24px 0 0;
+  .block-title {
+    display: none;
+  }
+  .block-content {
+    display: flex;
+    flex-direction: column;
+    @include breakpoint($desktop) {
+      flex-direction: row;
+    }
+  }
+  .box-title {
+    display: block;
+    margin: 0 0 8px;
+  }
+  .box {
+    &:nth-child(1),
+    &:nth-child(2),
+    &:nth-child(3) {
+      border-bottom: 0;
+      @include breakpoint($desktop) {
+        border-right: 0;
+        border-bottom: solid 1px $border;
+      }
+    }
+  }
+}
+
+.table-credit-cards {
+  margin-bottom: 32px;
+  .col.actions {
+    padding: 0;
+    .action.delete {
+      text-align: left;
+      float: right;
+      background-color: $white;
+      color: $error;
+      padding: 0;
+    }
+  }
+  @include breakpoint($desktop) {
+    padding-bottom: 9px;
+    padding-top: 9px;
+  }
+  .col.card-type {
+    img {
+      vertical-align: middle;
+    }
+  }
+  thead {
+    display: none;
+  }
+  @include breakpoint($desktop) {
+    thead {
+      display: table-header-group;
+    }
+  }
+}  
+
+.products-grid.wishlist {
+  margin: 0;
+}
+
+.wishlist-products-container {
+  display: flex;
+  flex-direction: column;
+  .form-wishlist-items {
+    order: 0;
+    .product-items {
+      .product-item {
+        flex-basis: 100%;
+        margin: 0;
+        .product-item-info {
+          flex-flow: row;
+        }
+        .product-item-photo {
+          width: 50%;
+        }
+        .product-item-inner {
+          width: 50%;
+          margin-left: 16px;
+          padding-top: 0;
+          .price-box {
+            border: 0;
+            border-bottom: 1px solid $border;
+            padding-bottom: 8px;
+            margin-top: 0;
+            margin-bottom: 8px;
+            .price-as-configured {
+              margin: 0;
+            }
+          }
+          .product-item-actions {
+            margin-bottom: 16px;
+            a {
+              width: auto;
+              padding: 0;
+              margin: 0 16px 0 0;
+            }
+          }
+          .box-tocart {
+            .fieldset {
+              border: 0;
+              padding: 0;
+              margin: 0;
+              .field.qty {
+                display: none;
+              }
+            }
+          }
+        }
+      }
+    }
+    @include breakpoint($desktop) {
+      .product-items {
+        .product-item {
+          flex-basis: span(4);
+          &:nth-of-type(odd) {
+            margin-right: gutter();
+          }
+          &:nth-of-type(4n + 2) {
+            @include breakpoint($desktop) {
+              margin-right: gutter();
+            }
+          }
+          .product-item-info {
+            flex-flow: column nowrap;
+            .product-item-photo {
+              width: 100%;
+            }
+            .product-item-inner {
+              width: 100%;
+              margin-left: 0;
+              padding-top: 12px;
+            }
+          }
+        }
+      }
+    }
+  }
+  .wishlist-button-container {
+    order: 1;
+    margin-top: 32px;
+    margin-bottom: 32px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    .action {
+      margin-right: 16px;
+    }
+    .action.update,
+    .action.share {
+      width: 48%;
+      margin: 0 0 16px;
+      border: solid 1px $buttonBorder;
+      background-color: $white;
+    }
+    .action.tocart {
+      margin: 0;
+      background-color: $primary;
+    }
+  }
+  @include breakpoint($desktop) {
+    .wishlist-button-container {
+      justify-content: flex-start;
+      .action.update,
+      .action.share {
+        width: unset;
+        margin-right: 16px;
+        margin-bottom: 0;
+      }
+    }
+  }
+  .wishlist-toolbar {
+    order: 2;
+    margin-bottom: 32px;
+    &:first-child {
+      display: none;
+    }
+  }
+}

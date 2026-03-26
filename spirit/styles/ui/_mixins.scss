@@ -1,0 +1,148 @@
+// sass-lint:disable no-duplicate-properties
+
+@use "sass:math";
+
+// Convert px to rem
+@mixin fontSize($pix) {
+  $remVal: math.div($pix, 16px);
+  font-size: $pix;
+  font-size: $remVal + rem;
+}
+
+@mixin mainHeader {
+  @include fontSize(32px);
+  color: $headingText;
+  line-height: 40px;
+  font-weight: 600;
+  letter-spacing: 0;
+
+  @include breakpoint($desktop) {
+    @include fontSize(48px);
+    line-height: 56px;
+  }
+}
+
+@mixin subHeader {
+  @include fontSize(24px);
+  color: $headingText;
+  line-height: 32px;
+  font-weight: 600;
+  letter-spacing: 0;
+
+  @include breakpoint($desktop) {
+    @include fontSize(32px);
+    line-height: 40px;
+  }
+}
+
+@mixin thirdHeader {
+  @include fontSize(16px);
+  color: $text;
+  font-weight: 600;
+  line-height: 24px;
+  letter-spacing: 0;
+}
+
+@mixin paragraph {
+  @include fontSize(14px);
+  color: $text;
+  letter-spacing: 0;
+  line-height: 22px;
+  margin: 0;
+}
+
+@mixin paragraphSmall {
+  @include fontSize(12px);
+  line-height: 20px;
+  color: $headingText;
+  letter-spacing: 0;
+}
+
+@mixin paragraphLarge {
+  @include paragraph;
+  @include fontSize(24px);
+  color: $textLight;
+  line-height: 32px;
+}
+
+@mixin inputQuantity {
+  input.qty,
+  input.item-qty {
+    height: 40px;
+    width: 40px;
+    border-left: 0;
+    border-right: 0;
+    border-radius: 0;
+    box-shadow: none;
+    line-height: 1;
+    text-align: center;
+    font-family: $inter;
+    font-size: 14px;
+  }
+}
+
+@mixin quantityBox {
+  .qty-box,
+  .qty-click-event {
+    display: inline-block;
+    height: 40px;
+    text-align: center;
+    vertical-align: middle;
+    line-height: 37px;
+    width: 40px;
+    border: 1px solid $border;
+    font-family: sans-serif;
+    font-size: 24px;
+    font-weight: 300;
+    cursor: pointer;
+    color: $textLight;
+
+    &.subtract {
+      border-radius: 4px 0 0 4px;
+    }
+
+    &.add {
+      border-radius: 0 4px 4px 0;
+    }
+  }
+}
+
+@mixin resetQuantity {
+  input[type=number]::-webkit-inner-spin-button,
+  input[type=number]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    -webkit-box-sizing: border-box;
+    -moz-box-sizing: border-box;
+    box-sizing: border-box;
+    margin: 0;
+  }
+}
+
+// Use if you want to break out of padding/margin and min width styles, but only on specific elements, for e.g. borders and backgrounds
+@mixin fullWidth {
+  position: relative;
+  left: 50%;
+  transform: translate(-50%);
+  width: 100vw;
+  max-width: 100vw;
+}
+
+@mixin titleWrapper {
+  @include fullWidth;
+  background-color: $background-light;
+}
+
+@mixin pageTitle {
+  text-transform: capitalize;
+  margin: 0 auto;
+  width: 100%;
+  max-width: 100%;
+  padding: 50px var(--window-buffer) 50px;
+
+  @include breakpoint($desktop) {
+    padding: 70px 0 50px 0;
+    max-width: var(--grid-max);
+  }
+}

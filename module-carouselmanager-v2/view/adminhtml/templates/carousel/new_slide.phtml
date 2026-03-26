@@ -1,0 +1,111 @@
+<br>
+<button type="button" name="add">Add New Slide</button>
+
+
+<!--
+
+1) validate form?
+
+2) Trigger action to add new slide in the backend.
+2.1) Send carousel ID.
+-->
+
+<script>
+    require([
+        'jquery',
+        'jquery/colorpicker/js/colorpicker',
+        'Magento_Variable/variables',
+        'mage/adminhtml/browser'
+    ], function ($) {
+
+        $(document).ready(function ($) {
+
+            var initColorPickers = function () {
+
+                //Add Color picker to newly added elements
+                // Attach the color picker
+                var $all = $(".cta-text-color");
+                $all.each(function (index, $el) {
+                    $($el).ColorPicker({
+                        color: "#fff",
+                        onChange: function (hsb, hex, rgb) {
+                            $($el).css("backgroundColor", "#" + hex).val("#" + hex);
+                        }
+                    });
+                });
+
+                var $all2 = $(".cta-back-color");
+                $all2.each(function (index, $el) {
+                    $($el).ColorPicker({
+                        color: "#fff",
+                        onChange: function (hsb, hex, rgb) {
+                            $($el).css("backgroundColor", "#" + hex).val("#" + hex);
+                        }
+                    });
+                });
+            };
+
+            $('#btn-add-slide').click(function () {
+                var index = $('#index').val();
+                index = index || 0;
+
+                var newElementHtml = $('#repeater').html();
+                newElementHtml = newElementHtml.replace(/\%s/ig, index);
+                $('#placeholder').append('<div class="admin__fieldset">' + newElementHtml + '</div>');
+
+                var newIndex = parseInt(index) + 1;
+                $('#index').val(newIndex);
+
+                $('html,body').animate({scrollTop: $('#btn-add-slide').offset().top}, 'slow');
+
+                initColorPickers();
+            });
+
+            initColorPickers();
+
+            $('.image-uploader').live('click', function(){
+                var sourceUrl = $(this).data('source-url');
+                MediabrowserUtility.openDialog(sourceUrl);
+            });
+
+            $('.image-url-value').live('change',function(){
+                var previewId = $(this).data('preview-id');
+                var url = $(this).val();
+
+                $('#' + previewId).attr('style', "background-image: url('" + url + "'); background-size: contain; width: 30px; height: 30px; display: inline-block;vertical-align: top");
+            });
+
+        });
+
+        window.deleteItem = function (itemId, self) {
+            var numId = $(self).data('num-id');
+
+            if (!itemId) {
+                var selector = '#item-container-' + numId;
+                $(selector).remove();
+                //Handle hidding of container
+                return;
+            }
+
+            var data = new FormData();
+            data.append('itemId', itemId);
+            data.append('form_key', '<?php echo $block->getFormKey() ?>');
+
+            $.ajax({
+                type: 'POST',
+                processData: false,
+                contentType: false,
+                data: data,
+                url: '<?php echo $this->getUrl('*/*/itemdelete') ?>',
+                dataType: 'json',
+                success: function (jsonData) {
+                    if (jsonData.success) {
+                        var selector = '#item-container-' + numId;
+                        $(selector).remove();
+                    }
+                }
+            });
+        };
+    });
+
+</script>

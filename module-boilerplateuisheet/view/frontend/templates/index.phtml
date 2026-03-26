@@ -1,0 +1,385 @@
+<h2 class="section--header" style="margin-top: 32px"><?= __('TYPOGRAPHY'); ?></h2>
+
+<p style="margin-bottom: 16px;"><?=__('Inter - Regular, Semi-Bold, Bold'); ?></p>
+
+<div class="section--row">
+    <h1><?= __('Heading 1'); ?></h1>
+    <span class="section--label"><?= __('H1'); ?></span>
+</div>
+
+
+<div class="section--row">
+    <h2><?= __('Heading 2'); ?></h2>
+    <span class="section--label"><?= __('H2'); ?></span>
+</div>
+
+<div class="section--row">
+    <h3><?= __('Heading 3'); ?></h3>
+    <span class="section--label"><?= __('H3'); ?></span>
+</div>
+
+<div class="section--row">
+    <p><?= __('Vivamus sagittis lacus vel augue laoreet rutrum faucibus dolor auctor. Duis mollis, est non commodo luctus.'); ?></p>
+    <span class="section--label"><?= __('PARAGRAPH'); ?></span>
+</div>
+
+<div class="section--row">
+    <p class="largeParagraph"><?= __('6146 Honey Bluff Parkway. Calder, Michigan.'); ?></p>
+    <span class="section--label"><?= __('PARAGRAPH Large'); ?></span>
+</div>
+
+<div class="section--row">
+    <div class="section--links">
+        <a href="#"><?= __('Link'); ?></a>
+        <a href="#" class="hovered"><?= __('Hovered Link'); ?></a>
+    </div>
+    <span class="section--label"><?= __('Anchors'); ?></span>
+</div>
+
+<div class="section--row">
+    <address>
+        <?= __('6146 Honey Bluff Parkway') . '<br>' . __('Calder, Michigan,') . '<br>' . __('49628-7978') . '<br>' . __('United States'); ?>
+    </address>
+    <span class="section--label"><?= __('Address'); ?></span>
+</div>
+
+<hr style="margin: 32px 0">
+
+<h2 class="section--header" style="margin-bottom: 16px">LISTS</h2>
+
+<div class="section--row">
+    <dl>
+        <dt><?= __('Size:'); ?></dt>
+        <dd><?= __('Medium'); ?></dd>
+        <dt><?= __('Colour:'); ?></dt>
+        <dd><?= __('Grey'); ?></dd>
+    </dl>
+    <span class="section--label"><?= __('DESCRIPTIVE LIST'); ?></span>
+</div>
+
+<div class="section--row">
+    <ul>
+        <li><?= __('Unordered #1'); ?></li>
+        <li><?= __('Unordered #2'); ?></li>
+        <li><?= __('Unordered #3'); ?></li>
+        <li><?= __('Unordered #4'); ?></li>
+    </ul>
+    <span class="section--label"><?= __('UNORDERED LIST'); ?></span>
+</div>
+
+<div class="section--row">
+    <ol>
+        <li><?= __('Ordered #1'); ?></li>
+        <li><?= __('Ordered #2'); ?></li>
+        <li><?= __('Ordered #3'); ?></li>
+        <li><?= __('Ordered #4'); ?></li>
+    </ol>
+    <span class="section--label"><?= __('ORDERED LIST'); ?></span>
+</div>
+
+<hr style="margin: 32px 0">
+
+<h2 class="section--header" style="margin-bottom: 16px">FORMS</h2>
+
+<div class="section--row">
+    <label for="test"><?= __('Text Input Label'); ?></label>
+    <span class="section--label"><?= __('Label'); ?></span>
+</div>
+
+
+<div class="section--row">
+    <div class="field comment required">
+        <label for="comment"><span>  <?= __('Textarea Label'); ?> </span> </label>
+
+        <div class="control">
+            <textarea name="comment"></textarea>
+        </div>
+    </div>
+
+    <span class="section--label"><?= __('TEXTAREA'); ?></span>
+</div>
+
+<div class="section--row">
+    <div class="field required">
+        <label for="comment"><span> <?= __('Input Label'); ?> </span> </label>
+
+        <div class="control">
+            <input type="text" class="input-text">
+        </div>
+    </div>
+
+    <span class="section--label"><?= __('INPUT'); ?></span>
+</div>
+
+<div class="section--row">
+    <div class="field required">
+        <label for="comment"><span> <?= __('Focused Input Label'); ?> </span> </label>
+
+        <div class="control">
+            <input type="text" class="input-text selected">
+        </div>
+    </div>
+
+    <span class="section--label"><?= __('FOCUSED'); ?></span>
+</div>
+
+<div class="section--row">
+    <div class="field required">
+        <label for="comment"><span> <?= __('Input Label'); ?> </span> </label>
+
+        <div class="control">
+            <input type="text" class="input-text mage-error">
+            <div class="mage-error"><?= __('Incorrect email address, please try again'); ?></div>
+        </div>
+    </div>
+
+    <span class="section--label"><?= __('ERROR INPUT'); ?></span>
+</div>
+
+<div class="section--row">
+    <div class="field required">
+        <label for="select"><span> <?= __('Country'); ?> </span> </label>
+
+        <div class="control">
+            <select name="select">
+                <option value="United Kingdom"><?= __('United Kingdom'); ?></option>
+                <option value="US"><?= __('United States'); ?></option>
+                <option value="Switzerland"><?= __('Switzerland'); ?></option>
+                <option value="Belgium"><?= __('Belgium'); ?></option>
+            </select>
+        </div>
+    </div>
+
+    <span class="section--label"><?= __('Select'); ?></span>
+</div>
+
+<div class="section--row">
+    <div>
+        <div class="field required">
+            <input name="radio" type="radio" class="radio">
+
+            <label for="radio" class="label radio"><span><?= __('Radio Button'); ?></span></label>
+        </div>
+
+        <div class="field required">
+            <input name="radio" type="radio" class="radio">
+
+            <label for="radio" class="label radio"><span><?= __('Radio Button'); ?></span></label>
+        </div>
+    </div>
+
+    <span class="section--label"><?= __('Radio'); ?></span>
+</div>
+
+
+<div class="section--row">
+    <div class="field required">
+        <input name="checkbox" type="checkbox" class="checkbox required">
+
+        <label for="radio" class="label checkbox"><span><?= __('Checkbox'); ?></span></label>
+    </div>
+
+    <span class="section--label"><?= __('Checkbox'); ?></span>
+</div>
+
+<hr style="margin: 32px 0">
+
+<h2 class="section--header" style="margin-bottom: 16px"><?= __('INTERACTIVE'); ?></h2>
+
+<div class="section--row buttons">
+
+    <div class="actions-toolbar">
+        <button type="submit" title="Submit" class="action submit primary">
+            <span><?= __('Primary Button'); ?></span>
+        </button>
+
+        <button type="button" class="action secondary">
+            <span><?= __('Secondary Button'); ?></span>
+        </button>
+
+        <button type="button" class="action tocart">
+            <span><?= __('Add to Bag'); ?></span>
+        </button>
+
+        <div class="minicart-wrapper">
+            <button type="button" class="action primary checkout">
+                <span><?= __('Taller Button'); ?></span>
+            </button>
+        </div>
+    </div>
+
+    <span class="section--label"><?= __('Buttons'); ?></span>
+</div>
+
+<div class="section--row">
+    <div class="table-wrapper">
+
+        <div class="my-account-block">
+            <div class="block-title">
+                <strong><?= __('My Orders'); ?></strong>
+            </div>
+        </div>
+        <table class="data table table-order-items">
+            <thead>
+                <tr>
+                    <th scope="col" class="col"> <?= __('Order'); ?></th>
+                    <th scope="col" class="col"> <?= __('Date'); ?></th>
+                    <th scope="col" class="col"> <?= __('Deliver To'); ?></th>
+                    <th scope="col" class="col"> <?= __('Order Total'); ?></th>
+                    <th scope="col" class="col"> <?= __('Status'); ?></th>
+                    <th scope="col" class="col"> <?= __('Action'); ?></th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr>
+                    <td data-th="Order" class="col"><?= __('1000240464'); ?></td>
+                    <td data-th="Date" class="col"><?= __('18/05/20'); ?></td>
+                    <td data-th="Deliver To" class="col"><?= __('John Doe'); ?></td>
+                    <td data-th="Order Total" class="col"><?= __('£100.97'); ?></td>
+                    <td class="col status closed">
+                        <span><?= __('Closed'); ?></span>
+                    </td>
+                    <td class="col actions">
+                        <a href="#" class="action view"><?= __('View'); ?></a>
+                        <a href="#" class="action order"><?= __('Reorder'); ?></a>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td data-th="Order" class="col"><?= __('1000240465'); ?></td>
+                    <td data-th="Date" class="col"><?= __('18/05/20'); ?></td>
+                    <td data-th="Deliver To" class="col"><?= __('John Doe'); ?></td>
+                    <td data-th="Order Total" class="col"><?= __('£100.97'); ?></td>
+                    <td class="col status processing">
+                        <span><?= __('Processing'); ?></span>
+                    </td>
+                    <td class="col actions">
+                        <a href="#" class="action view"><?= __('View'); ?></a>
+                        <a href="#" class="action order"><?= __('Reorder'); ?></a>
+                    </td>
+                    <td class="col view-all">
+                        <button type="button" class="action secondary">
+                            <span><?= __('View All'); ?></span>
+                        </button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <span class="section--label"><?= __('Table'); ?></span>
+</div>
+
+<div class="section--row">
+    <figure>
+        <img src="https://images.pexels.com/photos/36753/flower-purple-lical-blosso.jpg?auto=compress&cs=tinysrgb&dpr=2&h=750&w=1260" alt="Placeholder">
+        <figcaption><?= __('Placeholder Image'); ?></figcaption>
+    </figure>
+
+    <span class="section--label"><?= __('Figure & Figcaption'); ?></span>
+</div>
+
+<div class="section--row">
+    <div class="swatch-attribute color">
+        <div class="swatch-attribute-options">
+            <div class="swatch-wrapper">
+                <div class="swatch-option color selected" style="background: #464F5A"></div>
+            </div>
+
+            <div class="swatch-wrapper">
+                <div class="swatch-option color" style="background: #C4CDD5"></div>
+            </div>
+
+            <div class="swatch-wrapper">
+                <div class="swatch-option color" style="background: #929EAA"></div>
+            </div>
+
+            <div class="swatch-wrapper">
+                <div class="swatch-option color" style="background: #E0F5F5"></div>
+            </div>
+        </div>
+    </div>
+
+    <span class="section--label"><?= __('Colour Swatches'); ?></span>
+</div>
+
+<div class="section--row">
+    <div class="swatch-attribute size">
+        <div class="swatch-attribute-options">
+            <div class="swatch-wrapper">
+                <div class="swatch-option text"><?= __('Small'); ?></div>
+            </div>
+
+            <div class="swatch-wrapper">
+                <div class="swatch-option text selected"><?= __('Medium'); ?></div>
+            </div>
+
+            <div class="swatch-wrapper">
+                <div class="swatch-option text""><?= __('Large'); ?></div>
+            </div>
+        </div>
+    </div>
+
+    <span class="section--label"><?= __('Text Swatches'); ?></span>
+</div>
+
+<div class="section--row">
+    <button class="action primary modalBtn">
+        <?= __('Open Modal'); ?>
+    </button>
+
+    <span class="section--label"><?= __('Modal Example'); ?></span>
+</div>
+
+<hr style="margin: 32px 0">
+
+<h2 class="section--header" style="margin-bottom: 16px"><?= __('NOTIFICATIONS'); ?></h2>
+
+<div class="section--row">
+    <div class="page messages">
+        <div class="messages">
+            <div class="success">
+               <p><?= __('You added Product Item to your shopping bag'); ?></p>
+            </div>
+        </div>
+    </div>
+
+    <span class="section--label"><?= __('Success'); ?></span>
+</div>
+
+<div class="section--row">
+    <div class="page messages">
+        <div class="messages">
+            <div class="error">
+                <p><?= __('This is an error notification'); ?></p>
+            </div>
+        </div>
+    </div>
+
+    <span class="section--label"><?= __('Error'); ?></span>
+</div>
+
+<div class="section--row">
+    <div class="page messages">
+        <div class="messages">
+            <div class="warning">
+                <p><?= __('This is an information notification'); ?></p>
+            </div>
+        </div>
+    </div>
+
+    <span class="section--label"><?= __('Information'); ?></span>
+</div>
+
+<script>
+    require(['jquery', 'jquery/ui'], function($){
+        $('.modalBtn').on('click', function () {
+            $('.modal-popup').show();
+        });
+
+        $('.modal-header').on('click', function () {
+            $('.modal-popup').hide();
+        });
+    });
+</script>

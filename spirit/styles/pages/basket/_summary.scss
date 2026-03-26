@@ -1,0 +1,256 @@
+.cart-container {
+  .cart-summary {
+    margin: 24px 0 0;
+    display: flex;
+    flex-direction: column;
+    padding: 22px;
+    background: $shade;
+    @include breakpoint($desktop) {
+      width: span(6);
+      margin: 0;
+    }
+
+    .summary.title {
+      display: none;
+    }
+
+    &__inner {
+      background: $shade;
+      padding: 22px 14px;
+      display: flex;
+      flex-direction: column;
+      @include breakpoint($desktop) {
+        padding: 32px;
+      }
+    }
+
+    &__items {
+      @include fontSize(16px);
+      margin: 0 0 10px;
+
+      span {
+        font-weight: 600;
+      }
+    }
+
+    .cart-totals {
+      order: 1;
+    }
+
+    .table-caption,
+    .grand.totals {
+      display: none;
+    }
+
+    // Show grand total if discount enabled
+    .sub + .totals + .grand {
+      display: table-row;
+    }
+
+    .totals {
+      @include fontSize(16px);
+      width: 100%;
+      border: 0;
+      padding: 0;
+
+      tr {
+        box-shadow: none;
+      }
+
+      th {
+        text-align: left;
+        font-weight: 400;
+      }
+
+      td {
+        text-align: right;
+        font-weight: 600;
+
+        strong {
+          font-weight: 600;
+        }
+      }
+
+      strong {
+        font-weight: 400;
+      }
+
+      th,
+      td {
+        @include fontSize(16px);
+        padding: 3px 0;
+        border: 0;
+
+        &::before {
+          display: none;
+        }
+      }
+    }
+  }
+
+  .basket-continue {
+    border: 1px solid $border;
+    border-radius: 4px;
+    font-weight: 500;
+    text-align: center;
+    padding: 12px;
+    margin: 24px 20px;
+    display: block;
+  }
+}
+
+.checkout-methods-items {
+  list-style: none;
+  margin: 24px 0 0;
+  padding: 0;
+  order: 5;
+
+  button {
+    width: 100%;
+    padding: 17px;
+  }
+}
+
+.block.shipping {
+  @include fontSize(14px);
+  border: 1px solid $border;
+  background: $white;
+  border-radius: 2px;
+  margin: 24px 0;
+  order: 3;
+
+  &.active {
+    .title {
+      &::before {
+        background-image: url("../images/icons/minus.svg");
+      }
+    }
+  }
+
+  .title {
+    color: $textLight;
+    padding: 11px 16px;
+    position: relative;
+    strong {
+      font-weight: normal;
+    }
+    &::before {
+      content: "";
+      background-image: url("../images/icons/plus.svg");
+      background-repeat: no-repeat;
+      background-position: center;
+      display: block;
+      width: 10px;
+      height: 10px;
+      position: absolute;
+      right: 16px;
+      top: 50%;
+      margin: -5px 0 0;
+    }
+  }
+  .content {
+    padding: 11px 16px;
+    border-top: 1px solid $border;
+    fieldset {
+      border: 0;
+      padding: 0;
+      margin: 0;
+    }
+    legend {
+      display: none;
+    }
+    .methods {
+      display: flex;
+      flex-direction: column;
+    }
+    .item-title {
+      margin: 0 0 5px;
+    }
+    .price {
+      margin: 0 0 0 5px;
+    }
+    input {
+      @include fontSize(14px);
+    }
+  }
+}
+
+.basket-discount {
+  border: 1px solid $border;
+  background: $white;
+  border-radius: 2px;
+  margin: 0 0 24px;
+  order: 3;
+  $this: &;
+
+  &.active {
+    #{$this}__heading {
+      &::before {
+        background-image: url("../images/icons/minus.svg");
+      }
+    }
+  }
+
+  &__heading {
+    @include fontSize(14px);
+    color: $textLight;
+    font-weight: 400;
+    padding: 11px 16px;
+    position: relative;
+    cursor: pointer;
+    background: none;
+    width: 100%;
+    text-align: left;
+
+    &::before {
+      content: "";
+      background-image: url("../images/icons/plus.svg");
+      background-repeat: no-repeat;
+      background-position: center;
+      display: block;
+      width: 10px;
+      height: 10px;
+      position: absolute;
+      right: 16px;
+      top: 50%;
+      margin: -5px 0 0;
+    }
+  }
+
+  &__content {
+    padding: 11px 16px;
+    border-top: 1px solid $border;
+  }
+
+  &__fieldset {
+    display: flex;
+
+    .field {
+      margin: 0 7px 0 0;
+      width: 100%;
+    }
+  }
+
+  .input-text {
+    appearance: none;
+  }
+
+  .input-text,
+  .action {
+    height: 43px;
+  }
+
+  .mage-error {
+    font-size: 14px;
+    margin: 10px 0 2px;
+    color: $error;
+  }
+}
+
+.basket-logos {
+  max-width: 220px;
+  width: 100%;
+  margin: 0 auto;
+  display: block;
+  order: 4;
+}

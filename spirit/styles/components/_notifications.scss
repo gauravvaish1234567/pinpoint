@@ -1,0 +1,80 @@
+.page.messages {
+
+  .success,
+  .error,
+  .warning,
+  .notice {
+    margin: 0 0 16px;
+    padding: 13px 16px;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    border-radius: 4px;
+
+    a {
+      text-decoration: underline;
+    }
+
+    div {
+      position: relative;
+
+      &::before {
+        content: "";
+        position: relative;
+        display: inline-block;
+        top: 2px;
+        height: 16px;
+        width: 16px;
+        margin-right: 8px;
+      }
+    }
+  }
+
+  .success {
+    background: $successBg;
+    color: $white;
+
+    div {
+      color: $white;
+
+      &::before {
+        background: url("../images/icons/icon-success.svg");
+        background-size: 16px;
+      }
+    }
+
+    a {
+      color: $white;
+    }
+  }
+
+  .error {
+    background: $errorBg;
+
+    div {
+      color: $error;
+
+      &::before {
+        background: url("../images/icons/icon-error.svg");
+        background-size: 16px;
+      }
+    }
+  }
+
+  .warning,
+  .notice {
+    background: $noticeBg;
+
+    div {
+      color: $headingText;
+
+      &::before {
+        background: url("../images/icons/icon-warning.svg");
+        background-size: 16px;
+      }
+    }
+  }
+  .warning {
+    background: $warningBg;
+  }
+}

@@ -1,0 +1,57 @@
+.product-info-price .price {
+  &-box {
+    display: flex;
+    font-family: $inter;
+
+    .special-price,
+    .old-price {
+      display: inline-block;
+
+      .price-label {
+        display: none;
+      }
+    }
+
+    .normal-price {
+      .price-container {
+        display: flex;
+        align-items: baseline;
+      }
+      .price-label {
+        margin: 0 8px 0 0;
+      }
+    }
+
+    .special-price {
+      order: 2;
+
+      .price {
+        color: $primary;
+      }
+    }
+
+    .old-price {
+      margin: 0 12px 0 0;
+
+      .price-wrapper {
+        font-weight: 400;
+        color: $textLight;
+        text-decoration: line-through;
+      }
+    }
+  }
+
+  &-label {
+    @include fontSize(14px);
+    text-transform: uppercase;
+    display: block;
+    color: $text;
+    margin: 0 0 6px;
+  }
+
+  &-wrapper {
+    @include fontSize(24px);
+    color: $headingText;
+    font-weight: 600;
+  }
+}

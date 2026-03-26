@@ -1,0 +1,110 @@
+//
+// Buttons
+//
+
+a.action,
+button,
+.pagebuilder-button-primary,
+.btn {
+  @include fontSize(14px);
+  padding: 9px 16px;
+  border-radius: 4px;
+  border: 0;
+  font-weight: 600;
+  letter-spacing: 0;
+  width: 100%;
+  line-height: 22px;
+  box-sizing: border-box;
+
+  &:focus {
+    outline: none;
+    box-shadow: none;
+  }
+
+  &:hover {
+    opacity: .9;
+    cursor: pointer;
+  }
+
+  @include breakpoint($desktop) {
+    width: auto;
+  }
+}
+
+%primary-button,
+button.primary,
+.pagebuilder-button-primary,
+a.primary {
+  background-color: $primary;
+  box-shadow: 0 1px 2px 0 rgba(33, 43, 54, .1);
+  color: $blockBg;
+  border: 0;
+}
+
+%secondary-button,
+button.secondary {
+  color: $primary;
+  border: 1px solid $fieldBorder;
+  background-color: #FFFFFF;
+  box-shadow: 0 1px 2px 0 rgba(33, 43, 54, .1);
+}
+
+%tertiary-button {
+  background: $text;
+  color: $blockBg;
+}
+
+%ghost-button,
+.btn--ghost {
+  border: 1px solid $fieldBorder;
+  border-radius: 4px;
+  text-align: center;
+  background-color: transparent;
+  color: $text;
+}
+
+%taller-button {
+  padding: 17px;
+}
+
+%blue-anchor {
+  color: $primary;
+}
+
+//
+// Buttons that do not follow the generic styling
+//
+
+.action.tocart,
+.action-register,
+.primary .action-register {
+  @extend %tertiary-button;
+}
+
+.primary .action-login {
+  @extend %primary-button;
+}
+
+.catalog-category-view .action.tocart {
+  @include breakpoint($desktop) {
+    width: 80%;
+  }
+}
+
+//
+// Taller button declarations
+//
+
+.minicart-wrapper .action.checkout {
+  @extend %taller-button;
+}
+
+//
+// Blue anchor declarations
+//
+
+a.btn-remove,
+a.action.edit,
+table a {
+  @extend %blue-anchor;
+}

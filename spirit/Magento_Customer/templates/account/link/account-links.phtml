@@ -1,0 +1,31 @@
+<?php
+/**
+ * Copyright © Magento, Inc. All rights reserved.
+ * See COPYING.txt for license details.
+ */
+
+/** @var Magento\Framework\View\Element\Html\Link $block */
+
+?>
+<!-- ko scope: 'customer' -->
+<!-- ko if: customer().firstname  -->
+<li>
+    <a <?php /* @escapeNotVerified */ echo $block->getLinkAttributes(); ?>>
+        <?php echo $block->escapeHtml($block->getLabel()); ?>
+    </a>
+</li>
+<!-- /ko -->
+<!-- /ko -->
+<script type="text/x-magento-init">
+  {
+    "*": {
+        "Magento_Ui/js/core/app": {
+            "components": {
+                "customer": {
+                    "component": "Magento_Customer/js/view/customer"
+                }
+            }
+        }
+    }
+  }
+</script>
